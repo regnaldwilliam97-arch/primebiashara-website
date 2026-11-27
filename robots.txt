@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://reginaldwilliam97-arch.github.io/primebiashara-website/sitemap.xml
