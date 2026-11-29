@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -27,200 +27,848 @@
   }
   </script>
   <style>
-    :root { --emerald-dark: #022c22; --emerald: #065f46; --emerald-light: #10b981; --gold: #d97706; --gold-light: #fde047; --bg: #f8fafc; --text: #0f172a; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    header { background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%); color: #fff; border-bottom: 4px solid var(--gold); padding: 18px 24px; position: sticky; top: 0; z-index: 100; }
-    .nav { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
-    .badge { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--emerald-light), #047857); border: 2.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; }
-    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-    .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 14px; }
-    .nav-links a:hover { color: var(--gold-light); }
-    .hero { background: linear-gradient(145deg, var(--emerald-dark) 0%, #064e3b 65%, #047857 100%); color: #fff; padding: 64px 20px; text-align: center; }
-    .hero-inner { max-width: 860px; margin: 0 auto; }
-    .pill { display: inline-block; background: rgba(217, 119, 6, 0.22); border: 1px solid var(--gold); color: #fde68a; padding: 5px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
-    .hero h1 { font-size: clamp(28px, 4.5vw, 44px); font-weight: 900; line-height: 1.18; margin-bottom: 16px; }
-    .hero p { font-size: 17px; color: #d1fae5; max-width: 700px; margin: 0 auto 30px; }
-    .dl-grid { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-    .btn-dl { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 10px; font-weight: 800; font-size: 15px; text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease; }
-    .btn-dl:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,0.25); }
-    .btn-win { background: #ffffff; color: var(--emerald-dark); border: 2px solid #fff; }
-    .btn-and { background: var(--gold); color: #fff; border: 2px solid #f59e0b; }
-    .btn-web { background: rgba(255,255,255,0.12); color: #fff; border: 2px solid rgba(255,255,255,0.45); }
-    .sub-note { margin-top: 14px; font-size: 13px; color: #fde68a; }
-    .section { max-width: 1120px; margin: 0 auto; padding: 56px 20px; }
-    .sec-title { text-align: center; font-size: 28px; font-weight: 800; color: var(--emerald-dark); margin-bottom: 10px; }
-    .sec-sub { text-align: center; color: #475569; max-width: 660px; margin: 0 auto 36px; font-size: 15px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .features-grid .card:nth-child(4) { grid-column: 2; }
-    @media (max-width: 860px) {
-      .features-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-      .features-grid .card:nth-child(4) { grid-column: auto; }
+    :root {
+      --pb-dark: #022c22;
+      --pb-primary: #064e3b;
+      --pb-mid: #047857;
+      --pb-accent: #059669;
+      --pb-gold: #d97706;
+      --pb-gold-bright: #f59e0b;
+      --pb-bg: #f8fafc;
+      --pb-text: #0f172a;
+      --pb-muted: #475569;
+      --pb-border: #cbd5e1;
     }
-    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
-    .card h3 { color: var(--emerald); font-size: 18px; margin-bottom: 8px; }
-    .card p { font-size: 14px; color: #475569; }
-    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; max-width: 960px; margin: 0 auto; }
-    .price-card { background: #fff; border: 2px solid #cbd5e1; border-radius: 14px; padding: 28px; text-align: center; }
-    .price-card.featured { border-color: var(--gold); box-shadow: 0 14px 30px rgba(6,95,70,0.12); position: relative; }
-    .price-amt { font-size: 32px; font-weight: 900; color: var(--emerald-dark); margin: 12px 0; }
-    .price-list { list-style: none; text-align: left; margin: 18px 0; font-size: 14px; color: #334155; }
-    .price-list li { padding: 6px 0; border-bottom: 1px solid #f1f5f9; }
-    .pay-box { background: #ecfdf5; border: 1.5px solid #10b981; border-radius: 12px; padding: 22px; max-width: 780px; margin: 36px auto 0; font-size: 14px; }
-    footer { background: var(--emerald-dark); color: #cbd5e1; text-align: center; padding: 28px 20px 72px; font-size: 13.5px; border-top: 3px solid var(--gold); }
-    .wa-float { position: fixed; bottom: 20px; right: 20px; background: #16a34a; color: #fff; padding: 12px 18px; border-radius: 99px; font-weight: 800; text-decoration: none; box-shadow: 0 8px 20px rgba(0,0,0,0.25); font-size: 14px; z-index: 200; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--pb-text);
+      background: #ffffff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* NAVBAR */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(2, 44, 34, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--pb-gold);
+    }
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; color: #fff; }
+    .brand-title { font-weight: 900; font-size: 18px; letter-spacing: -0.3px; }
+    .brand-sub { font-size: 11px; color: #fde68a; font-weight: 600; display: block; margin-top: -2px; }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { color: #e2e8f0; font-size: 13.5px; font-weight: 600; transition: color 0.15s; }
+    .nav-links a:hover { color: #fde047; }
+    .nav-cta { display: flex; gap: 10px; align-items: center; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 8px; font-weight: 800; font-size: 13.5px;
+      cursor: pointer; transition: all 0.15s ease; border: 1.5px solid transparent;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+    .btn-gold { background: var(--pb-gold); color: #fff; border-color: #f59e0b; }
+    .btn-gold:hover { background: var(--pb-gold-bright); }
+    .btn-outline-light { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.45); }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.2); border-color: #fff; }
+    .btn-primary { background: var(--pb-primary); color: #fff; }
+    .btn-primary:hover { background: var(--pb-mid); }
+
+    /* HERO SECTION */
+    .hero {
+      background: radial-gradient(circle at 80% 20%, #065f46 0%, #022c22 70%);
+      color: #ffffff;
+      padding: 64px 0 74px;
+      border-bottom: 4px solid var(--pb-gold);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(217, 119, 6, 0.22); border: 1px solid var(--pb-gold);
+      color: #fde68a; padding: 5px 14px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 42px); font-weight: 900; line-height: 1.15; letter-spacing: -0.6px;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: #fbbf24; }
+    .hero p {
+      font-size: 15.5px; color: #d1fae5; margin-bottom: 26px; max-width: 580px;
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .hero-trust {
+      display: flex; flex-wrap: wrap; gap: 18px; font-size: 12.5px; color: #fde68a; font-weight: 600;
+    }
+    .hero-trust span { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* LIVE UI PREVIEW CARD IN HERO */
+    .preview-window {
+      background: #ffffff; color: var(--pb-text);
+      border-radius: 12px; border: 2px solid #047857;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+    .preview-bar {
+      background: #064e3b; color: #fff; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 2px solid var(--pb-gold); font-size: 12px; font-weight: 700;
+    }
+    .dots { display: flex; gap: 5px; }
+    .dots i { width: 9px; height: 9px; border-radius: 50%; background: #34d399; display: inline-block; }
+    .dots i:first-child { background: #f87171; }
+    .dots i:nth-child(2) { background: #fbbf24; }
+    .preview-body { padding: 14px; background: #f1f5f9; }
+    .kpi-mini-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+    .kpi-mini {
+      background: #fff; border: 1px solid #cbd5e1; border-top: 3px solid var(--pb-primary);
+      border-radius: 6px; padding: 8px 10px;
+    }
+    .kpi-mini small { display: block; font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+    .kpi-mini strong { font-size: 14px; font-weight: 900; color: #022c22; }
+    .pillar-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .pillar-mini {
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 9px;
+    }
+    .pillar-mini h4 { font-size: 11px; color: var(--pb-primary); font-weight: 800; margin-bottom: 4px; text-transform: uppercase; }
+    .pillar-mini ul { list-style: none; font-size: 11px; color: #334155; }
+    .pillar-mini li { padding: 2px 0; display: flex; align-items: center; gap: 5px; }
+
+    /* SECTIONS */
+    section { padding: 68px 0; }
+    .sec-alt { background: var(--pb-bg); border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+    .sec-tag {
+      display: inline-block; font-size: 11.5px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.8px; color: var(--pb-mid); background: #ecfdf5;
+      border: 1px solid #a7f3d0; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .sec-head h2 { font-size: 29px; font-weight: 900; color: #022c22; letter-spacing: -0.5px; margin-bottom: 10px; }
+    .sec-head p { color: var(--pb-muted); font-size: 15px; }
+
+    /* FEATURES GRID */
+    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .card {
+      background: #fff; border: 1px solid var(--pb-border); border-radius: 12px;
+      padding: 24px; box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+    }
+    .card h3 { color: var(--pb-primary); font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; color: var(--pb-muted); }
+
+    /* HORIZONTAL INDUSTRY EDITIONS (ALTERNATING ZIGZAG WITH MULTI-PHOTO COLLAGE) */
+    .ind-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .ind-row {
+      display: grid;
+      grid-template-columns: 450px 1fr;
+      background: #ffffff;
+      border: 1px solid var(--pb-border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(2, 44, 34, 0.07);
+      transition: all 0.2s ease;
+    }
+    .ind-row:hover {
+      border-color: var(--pb-mid);
+      box-shadow: 0 18px 34px -8px rgba(2, 44, 34, 0.16);
+      transform: translateY(-2px);
+    }
+    .ind-row:nth-child(even) {
+      grid-template-columns: 1fr 450px;
+    }
+    .ind-row:nth-child(even) .ind-media-col {
+      order: 2;
+      border-right: none;
+      border-left: 3px solid var(--pb-gold);
+    }
+    .ind-row:nth-child(even) .ind-content {
+      order: 1;
+    }
+    .ind-media-col {
+      display: flex;
+      flex-direction: column;
+      background: #022c22;
+      border-right: 3px solid var(--pb-gold);
+    }
+    .ind-main-photo {
+      position: relative;
+      height: 225px;
+      overflow: hidden;
+    }
+    .ind-main-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .ind-row:hover .ind-main-photo img {
+      transform: scale(1.04);
+    }
+    .ind-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2, 44, 34, 0.85) 0%, rgba(2, 44, 34, 0.08) 60%);
+    }
+    .ind-badge-pill {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      background: rgba(2, 44, 34, 0.94);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+     .ind-sub-gallery {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      background: #022c22;
+      border-top: 2px solid var(--pb-gold);
+    }
+    .ind-sub-item {
+      position: relative;
+      height: 76px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .ind-sub-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .ind-sub-item:hover img {
+      transform: scale(1.08);
+    }
+    .ind-sub-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(2, 44, 34, 0.82);
+      color: #f8fafc;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 5px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ind-content {
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .ind-content h3 {
+      font-size: 21px;
+      font-weight: 900;
+      color: #022c22;
+      margin-bottom: 10px;
+    }
+    .ind-content p {
+      font-size: 14.5px;
+      color: var(--pb-muted);
+      margin-bottom: 16px;
+    }
+    .ind-bullets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 16px;
+      list-style: none;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: #1e293b;
+      font-weight: 600;
+    }
+    .ind-bullets li::before {
+      content: "✓ ";
+      color: var(--pb-mid);
+      font-weight: 900;
+    }
+    .ind-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ind-tags span {
+      font-size: 11.5px; font-weight: 700; color: var(--pb-primary);
+      background: #ecfdf5; border: 1px solid #a7f3d0;
+      padding: 3px 10px; border-radius: 5px;
+    }
+
+    /* DOWNLOAD PLATFORMS (SINGLE PLACE) */
+    .dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .dl-card {
+      background: #ffffff; border: 1px solid var(--pb-border); border-top: 4px solid var(--pb-primary);
+      border-radius: 10px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .ico-box {
+      width: 44px; height: 44px; border-radius: 9px;
+      background: #ecfdf5; color: var(--pb-primary); border: 1px solid #a7f3d0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .dl-card h3 { font-size: 18px; font-weight: 800; margin: 14px 0 6px; }
+    .dl-card p { font-size: 13.5px; color: var(--pb-muted); margin-bottom: 18px; }
+
+    /* PRICING */
+    .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 1020px; margin: 0 auto; }
+    .price-card {
+      background: #fff; border: 2px solid var(--pb-border); border-radius: 12px; padding: 28px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price-card.featured { border-color: var(--pb-gold); box-shadow: 0 16px 32px -10px rgba(2, 44, 34, 0.14); }
+    .price-amt { font-size: 30px; font-weight: 900; color: #022c22; margin: 10px 0 4px; }
+    .price-amt span { font-size: 13.5px; font-weight: 600; color: var(--pb-muted); }
+    .price-list { list-style: none; margin: 16px 0 22px; font-size: 13.5px; }
+    .price-list li { padding: 6px 0; border-bottom: 1px solid #f1f5f9; color: #334155; }
+
+    /* FOOTER & FLOATING WHATSAPP */
+    footer {
+      background: #022c22; color: #cbd5e1; padding: 48px 0 76px;
+      border-top: 3px solid var(--pb-gold); font-size: 13.5px;
+    }
+    .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; margin-bottom: 28px; }
+    .foot-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 20px; text-align: center; font-size: 12.5px; color: #94a3b8; }
+    .wa-float {
+      position: fixed; bottom: 20px; right: 20px; background: #16a34a; color: #fff;
+      padding: 12px 18px; border-radius: 99px; font-weight: 800; text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.28); font-size: 14px; z-index: 200;
+    }
+    .wa-float:hover { background: #15803d; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .features-grid, .dl-grid, .price-grid, .foot-grid { grid-template-columns: 1fr; }
+      .ind-row, .ind-row:nth-child(even) { grid-template-columns: 1fr; }
+      .ind-row:nth-child(even) .ind-media-col { order: 1; border-left: none; }
+      .ind-row:nth-child(even) .ind-content { order: 2; }
+      .ind-media-col { border-right: none; border-bottom: 3px solid var(--pb-gold); }
+      .ind-bullets { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
   </style>
 </head>
 <body>
+
+  <!-- TOP NAVIGATION -->
   <header>
-    <div class="nav">
+    <div class="container nav-wrap">
       <a href="#" class="brand">
-        <div class="badge"><span>P</span><span style="color:#fde047">B</span></div>
+        <svg width="42" height="42" viewBox="0 0 40 40" fill="none" xmlns="http://w3.org">
+          <rect width="40" height="40" rx="9" fill="#064e3b" stroke="#f59e0b" stroke-width="2"/>
+          <path d="M11 27V13H20.5C23.5 13 25.5 14.8 25.5 17.5C25.5 20.2 23.5 22 20.5 22H15.5V27H11ZM15.5 18.5H20C21 18.5 21.6 18 21.6 17.5C21.6 17 21 16.5 20 16.5H15.5V18.5Z" fill="#ffffff"/>
+          <path d="M22 27L26.5 20.5L30.5 24.5L28 27H22Z" fill="#fbbf24"/>
+        </svg>
         <div>
-          <div style="font-size:18px; font-weight:900;">PrimeBiashara&trade; Enterprise</div>
-          <div style="font-size:11.5px; color:#fde68a;">Accounting, POS, Inventory &amp; Manufacturing ERP</div>
+          <span class="brand-title">PrimeBiashara&trade; Enterprise</span>
+          <span class="brand-sub">Accounting, POS, Inventory &amp; Manufacturing ERP</span>
         </div>
       </a>
-      <div class="nav-links">
+
+      <nav class="nav-links">
         <a href="#features">Features</a>
         <a href="#industries">Industries</a>
+        <a href="#downloads">Downloads</a>
         <a href="#pricing">Pricing</a>
         <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="#downloads" class="btn btn-gold">Start 30-Day Free Trial</a>
       </div>
     </div>
   </header>
 
+  <!-- HERO SECTION -->
   <section class="hero">
-    <div class="hero-inner">
-      <div class="pill">&#128640; 30-Day Free Trial &mdash; Instant Setup, No Credit Card Required</div>
-      <h1>Complete Accounting, Inventory &amp; Factory ERP Built for Modern Businesses</h1>
-      <p>Manage Sales, POS, Carton-to-Piece Retail Stock, Multi-Stage Manufacturing (BOM), Petrol Stations, Microfinance, Hotel Operations, VAT, Bank Reconciliation, and Double-Entry Financial Statements across Windows, Android, and Web&mdash;even offline.</p>
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          30-Day Free Trial &mdash; Instant Setup, No Credit Card Required
+        </div>
+        <h1>Complete <span>Accounting, POS &amp; Factory ERP</span> Built for Modern Businesses</h1>
+        <p>Manage double-entry ledgers, barcode POS sales, carton-to-piece inventory, 2-stage factory manufacturing (BOM), and TRA VAT compliance from Windows, Android, or any browser&mdash;even offline.</p>
+        
+        <div class="hero-btns">
+          <a href="#downloads" class="btn btn-gold">&#11015; Go to App Downloads</a>
+          <a href="whatsapp://send?phone=255748108204&text=Hello%20PrimeBiashara%20Support" onclick="return openDirectWhatsApp('255748108204', 'Hello PrimeBiashara Support');" class="btn btn-outline-light">&#128172; Chat on WhatsApp</a>
+        </div>
+
+        <div class="hero-trust">
+          <span>&#10003; Offline Auto-Sync</span>
+          <span>&#10003; 6 Languages (EN, SW, FR, ES, AR, ZH)</span>
+          <span>&#10003; Multi-Currency (TZS, USD, KES, EUR)</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE WORKSPACE PREVIEW -->
+      <div class="preview-window">
+        <div class="preview-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span>PrimeBiashara&trade; 4-Pillar Operations Center</span>
+          <span style="background:#d97706; color:#022c22; padding:2px 7px; border-radius:4px; font-size:10px;">ONLINE &amp; SYNCED</span>
+        </div>
+        <div class="preview-body">
+          <div class="kpi-mini-row">
+            <div class="kpi-mini"><small>Cash &amp; Mobile Money</small><strong>TZS 14,850,000</strong></div>
+            <div class="kpi-mini" style="border-top-color:#d97706;"><small>Net Profit (This Month)</small><strong style="color:#065f46;">TZS 6,420,000</strong></div>
+          </div>
+          <div class="pillar-mini-grid">
+            <div class="pillar-mini">
+              <h4>1. Procurement &amp; BOM</h4>
+              <ul>
+                <li>&bull; Purchase Orders &amp; Bills</li>
+                <li>&bull; Carton-to-Piece Conversion</li>
+                <li>&bull; 2-Stage Factory Batches</li>
+              </ul>
+            </div>
+            <div class="pillar-mini">
+              <h4>2. POS &amp; Receivables</h4>
+              <ul>
+                <li>&bull; Camera Barcode Quick POS</li>
+                <li>&bull; Credit (Mkopo) &amp; A/R Aging</li>
+                <li>&bull; WhatsApp &amp; Thermal Receipts</li>
+              </ul>
+            </div>
+            <div class="pillar-mini">
+              <h4>3. Banking &amp; Treasury</h4>
+              <ul>
+                <li>&bull; CRDB, NMB &amp; Lipa Namba</li>
+                <li>&bull; Account Reconciliation</li>
+                <li>&bull; Multi-Currency Transfers</li>
+              </ul>
+            </div>
+            <div class="pillar-mini">
+              <h4>4. Accounting &amp; Tax</h4>
+              <ul>
+                <li>&bull; Double-Entry Trial Balance</li>
+                <li>&bull; Balance Sheet &amp; P&amp;L</li>
+                <li>&bull; TRA VAT &amp; Period Lock</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE FEATURES -->
+  <section id="features" class="sec-alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Enterprise Power, Daily Speed</span>
+        <h2>Everything Your Accountant, Storekeeper &amp; Cashiers Need</h2>
+        <p>One unified double-entry accounting and operational system.</p>
+      </div>
+      <div class="features-grid">
+        <div class="card">
+          <h3>&#128202; Full Double-Entry Accounting</h3>
+          <p>Automated Chart of Accounts, Trial Balance, Balance Sheet, Profit &amp; Loss, General Journal Entries, and Accounting Closing Date Locks.</p>
+        </div>
+        <div class="card">
+          <h3>&#128230; Smart Retail &amp; Bulk Excel Stock</h3>
+          <p>Purchase in cartons, crates, or bags and sell in single pieces automatically. Upload your existing Excel (<code>.xlsx</code> / <code>.csv</code>) stock list in 1 click with Low-Stock alerts.</p>
+        </div>
+        <div class="card">
+          <h3>&#127981; 2-Stage Factory Manufacturing</h3>
+          <p>Track raw materials into bulk liquid/litres, then package with caps, labels, TRA excise stamps, and equipment depreciation.</p>
+        </div>
+        <div class="card">
+          <h3>&#127974; Bank, Mobile &amp; Credit Control</h3>
+          <p>Reconcile M-Pesa, Mixx by Yas, Airtel Money, CRDB, and NMB accounts. Track 30/60/90-day customer aging and send direct WhatsApp receipts &amp; statements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 INDUSTRY EDITIONS (DYNAMICALLY POPULATED WITH MULTI-BUSINESS PHOTOS) -->
+  <section id="industries">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Tailored Industry Editions</span>
+        <h2>One ERP Platform, Built for Six Distinct Sectors</h2>
+        <p>Select your industry edition during setup and PrimeBiashara configures your Chart of Accounts, workflows, and terminology automatically. Click any sub-sector thumbnail to preview.</p>
+      </div>
+
+      <div class="ind-stack" id="industry-stack"></div>
+    </div>
+  </section>
+
+  <!-- MULTI-PLATFORM DOWNLOADS (SINGLE DEDICATED SECTION) -->
+  <section id="downloads" class="sec-alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Cross-Platform Sync</span>
+        <h2>Run Your Business Anywhere &mdash; Even Without Internet</h2>
+        <p>Download directly for Windows Desktop or Android Mobile, or launch the Cloud Web App immediately.</p>
+      </div>
+
       <div class="dl-grid">
-        <a class="btn-dl btn-win" href="https://drive.google.com/file/d/1fduGoR7hxv45KSD0UFyuaEqtSRPeOn4Z/view?usp=drive_link">&#128187; Download for Windows (.exe)</a>
-        <a class="btn-dl btn-and" href="https://drive.google.com/file/d/1hOe5ryYHN_gQ32BmYCS5im_gtHNshQVu/view?usp=drive_link">&#128241; Download for Android (.apk)</a>
-        <a class="btn-dl btn-web" href="https://script.google.com/macros/s/AKfycbxzhuw6cXAOU7RLCesWYB_UCaSflWfZypPPtpZk6RplyAIHFvPEnHWxPFcb05F4g_Tj7w/exec" target="_blank">&#127760; Launch Web App</a>
-      </div>
-      <div class="sub-note">Works Offline with Automatic Cloud Sync &bull; Available in English, Kiswahili, Fran&ccedil;ais, Espa&ntilde;ol, &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577; &amp; &#20013;&#25991;</div>
-    </div>
-  </section>
+        <div class="dl-card">
+          <div>
+            <div class="ico-box">&#128187;</div>
+            <h3>Windows Desktop (.exe)</h3>
+            <p>Full desktop accounting terminal with thermal receipt printing, offline queue, and Excel bulk stock import.</p>
+          </div>
+          <a href="https://google.com" class="btn btn-primary">Download for Windows (.exe)</a>
+        </div>
 
-  <section id="features" class="section">
-    <h2 class="sec-title">Enterprise Power, Effortless Daily Speed</h2>
-    <p class="sec-sub">Everything your accountant, storekeeper, and cashiers need in one unified system.</p>
-    <div class="features-grid">
-      <div class="card">
-        <h3>&#128202; Full Double-Entry Accounting</h3>
-        <p>Automated Chart of Accounts, Trial Balance, Balance Sheet, Profit &amp; Loss, General Journal Entries, and Accounting Closing Date Locks.</p>
-      </div>
-      <div class="card">
-        <h3>&#128230; Smart Retail &amp; Bulk Excel Stock</h3>
-        <p>Purchase in cartons, crates, or bags and sell in single pieces automatically. Upload your existing Excel (<code>.xlsx</code> / <code>.csv</code>) stock list in 1 click with Low-Stock alerts.</p>
-      </div>
-      <div class="card">
-        <h3>&#127981; 2-Stage Factory Manufacturing</h3>
-        <p>Track raw materials into bulk liquid/litres, then package with caps, labels, TRA excise stamps, and equipment depreciation.</p>
-      </div>
-      <div class="card">
-        <h3>&#127974; Bank, Mobile &amp; Credit Control</h3>
-        <p>Reconcile M-Pesa, Mixx by Yas, Airtel Money, CRDB, and NMB accounts. Track 30/60/90-day customer aging and send direct WhatsApp receipts &amp; statements.</p>
-      </div>
-    </div>
-  </section>
+        <div class="dl-card" style="border-top-color: var(--pb-gold);">
+          <div>
+            <div class="ico-box">&#128241;</div>
+            <h3>Android Mobile &amp; POS (.apk)</h3>
+            <p>Turn any Android phone or handheld POS into a camera barcode scanner with instant WhatsApp receipts.</p>
+          </div>
+          <a href="https://google.com" class="btn btn-gold">Download for Android (.apk)</a>
+        </div>
 
-  <section id="industries" class="section" style="padding-top:10px;">
-    <h2 class="sec-title">6 Tailored Industry Editions</h2>
-    <p class="sec-sub">Choose your industry edition and specific business sub-sector during your 30-day free trial signup.</p>
-    <div class="cards">
-      <div class="card"><h3>&#128722; Retail &amp; Wholesale</h3><p>Supermarkets, pharmacies, spare parts, hardware stores, and distribution depots with bundle-to-piece stock tracking.</p></div>
-      <div class="card"><h3>&#127981; Production &amp; Factory</h3><p>Beverage brewers, bakeries, carpentry, and concrete plants with multi-ingredient BOM and depreciation costing.</p></div>
-      <div class="card"><h3>&#9981; Petrol Station &amp; Fuel</h3><p>Fuel pump shift sales (Petrol/Diesel), lubricants, LPG gas depots, tank dipstick adjustments, and corporate fleet credit accounts.</p></div>
-      <div class="card"><h3>&#127974; Microfinance &amp; Loan Office</h3><p>Loan disbursements, borrower repayments, 30/60/90-day aging schedules, savings groups, and mobile agent float tracking.</p></div>
-      <div class="card"><h3>&#127976; Tourism &amp; Hospitality</h3><p>Hotels, lodges, restaurants, and tour operators with multi-currency invoicing (TZS, USD, EUR, KES).</p></div>
-      <div class="card"><h3>&#127959; Services &amp; Construction</h3><p>Contractors, schools, clinics, logistics, and consultancies with project profitability and imprest tracking.</p></div>
-    </div>
-  </section>
-
-  <section id="pricing" class="section">
-    <h2 class="sec-title">Simple, Transparent Pricing</h2>
-    <p class="sec-sub">Start free for 30 days. Renew anytime in 1 minute inside the app.</p>
-    <div class="pricing">
-      <div class="price-card">
-        <h3>30-Day Free Trial</h3>
-        <div class="price-amt">FREE</div>
-        <ul class="price-list">
-          <li>&#10003; Full access to all ERP &amp; POS modules</li>
-          <li>&#10003; Unlimited staff roles (Admin, Manager, Cashier, Storekeeper)</li>
-          <li>&#10003; Windows Desktop + Android Mobile + Web</li>
-          <li>&#10003; Instant setup &mdash; no credit card required</li>
-        </ul>
-      </div>
-      <div class="price-card featured">
-        <h3>Tanzania Standard</h3>
-        <div class="price-amt">TZS 10,000 <span style="font-size:14px; font-weight:600;">/ month</span></div>
-        <div style="font-size:13px; color:#047857; font-weight:700;">Or TZS 100,000 / year (Save TZS 20,000)</div>
-        <ul class="price-list">
-          <li>&#10003; Unlimited invoices, stock &amp; production runs</li>
-          <li>&#10003; Cloud backup &amp; offline auto-sync</li>
-          <li>&#10003; Automatic instant activation after payment</li>
-          <li>&#10003; Priority WhatsApp &amp; phone support</li>
-        </ul>
-      </div>
-      <div class="price-card">
-        <h3>Global Edition</h3>
-        <div class="price-amt">USD $5 <span style="font-size:14px; font-weight:600;">/ month</span></div>
-        <div style="font-size:13px; color:#047857; font-weight:700;">Or USD $50 / year (2 Months Free)</div>
-        <ul class="price-list">
-          <li>&#10003; Multi-currency &amp; international tax ready</li>
-          <li>&#10003; 6 languages built in</li>
-          <li>&#10003; Windows, Android &amp; Cloud Web access</li>
-          <li>&#10003; International SWIFT &amp; mobile activation</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="pay-box">
-      <strong style="color:#064e3b; font-size:15px;">Official Subscription Payment Channels (Account Name: REGINALD PETER):</strong><br><br>
-      &bull; <strong>Vodacom M-Pesa Lipa Namba:</strong> <code>55789430</code><br>
-      &bull; <strong>Mixx by Yas Lipa Namba:</strong> <code>18104985</code><br>
-      &bull; <strong>Airtel Money Lipa Namba:</strong> <code>13736561</code><br>
-      &bull; <strong>CRDB Bank (TZS / USD):</strong> <code>0152610595200</code> (SWIFT: <code>CORUTZTZ</code>)<br>
-      &bull; <strong>NMB Bank (TZS / USD):</strong> <code>43210042104</code> (SWIFT: <code>NMIBTZTZ</code>)<br>
-      <div style="margin-top:8px; font-weight:700; color:#065f46;">All accounts registered under: REGINALD PETER &bull; Enter your Transaction ID inside the app for instant automatic activation.</div>
-    </div>
-  </section>
-
-  <section id="contact" class="section" style="padding-top:10px;">
-    <h2 class="sec-title">Contact &amp; Customer Support</h2>
-    <p class="sec-sub">Need onboarding help, custom setup, or enterprise inquiries? Reach us directly.</p>
-    <div class="cards" style="max-width:960px; margin:0 auto;">
-      <div class="card" style="text-align:center;">
-        <h3>&#128222; Direct Phone Call</h3>
-        <p style="margin-bottom:12px;">Speak directly with our support team</p>
-        <a href="tel:+255689073149" style="display:inline-block; padding:10px 18px; background:#065f46; color:#fff; font-weight:800; border-radius:8px; text-decoration:none;">Call 0689 073 149</a>
-      </div>
-      <div class="card" style="text-align:center;">
-        <h3>&#128172; WhatsApp Support</h3>
-        <p style="margin-bottom:12px;">Fast chat, receipts &amp; license activation</p>
-        <a href="whatsapp://send?phone=255748108204&text=Hello%20PrimeBiashara%20Support" onclick="return openDirectWhatsApp('255748108204', 'Hello PrimeBiashara Support');" style="display:inline-block; padding:10px 18px; background:#16a34a; color:#fff; font-weight:800; border-radius:8px; text-decoration:none;">WhatsApp +255 748 108 204</a>
-      </div>
-      <div class="card" style="text-align:center;">
-        <h3>&#9993; Official Email</h3>
-        <p style="margin-bottom:12px;">Proposals, enterprise quotes &amp; support</p>
-        <a href="mailto:regnaldwilliam97@gmail.com" style="display:inline-block; max-width:100%; box-sizing:border-box; word-break:break-all; font-size:13px; padding:10px 14px; background:#d97706; color:#fff; font-weight:800; border-radius:8px; text-decoration:none;">regnaldwilliam97@gmail.com</a>
+        <div class="dl-card">
+          <div>
+            <div class="ico-box">&#127760;</div>
+            <h3>Cloud Web App</h3>
+            <p>Access live executive dashboards, Trial Balance, and multi-branch reports from any laptop, tablet, or iPhone.</p>
+          </div>
+          <a href="https://google.com" target="_blank" rel="noopener" class="btn btn-primary">Launch Web App</a>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- TRANSPARENT PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Simple, Transparent Pricing</span>
+        <h2>Start Free for 30 Days &mdash; Renew Anytime in 1 Minute</h2>
+        <p>Every plan includes unlimited transactions, unlimited staff logins, and all 6 industry editions.</p>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <div>
+            <span class="sec-tag">Free Trial</span>
+            <h3>30-Day Free Trial</h3>
+            <div class="price-amt">FREE</div>
+            <p style="font-size:13px; color:#64748b;">Instant setup &mdash; no credit card required</p>
+            <ul class="price-list">
+              <li>&#10003; Full access to all ERP &amp; POS modules</li>
+              <li>&#10003; Unlimited staff roles (Admin, Manager, Cashier, Storekeeper)</li>
+              <li>&#10003; Windows Desktop + Android Mobile + Web</li>
+              <li>&#10003; All 6 industry editions included</li>
+            </ul>
+          </div>
+          <a href="#downloads" class="btn btn-primary" style="width:100%;">Start Free Trial</a>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <span class="sec-tag">Most Popular</span>
+            <h3>Tanzania Standard</h3>
+            <div class="price-amt">TZS 10,000 <span>/ month</span></div>
+            <p style="font-size:13px; color:#047857; font-weight:700;">Or TZS 100,000 / year (Save TZS 20,000)</p>
+            <ul class="price-list">
+              <li>&#10003; Unlimited invoices, stock &amp; production runs</li>
+              <li>&#10003; Cloud backup &amp; offline auto-sync</li>
+              <li>&#10003; Automatic instant activation after payment</li>
+              <li>&#10003; Priority WhatsApp &amp; phone support</li>
+            </ul>
+          </div>
+          <a href="whatsapp://send?phone=255748108204&text=Hello%20PrimeBiashara%20Support" onclick="return openDirectWhatsApp('255748108204', 'Hello PrimeBiashara Support');" class="btn btn-gold" style="width:100%;">Activate via WhatsApp</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <span class="sec-tag">International</span>
+            <h3>Global Edition</h3>
+            <div class="price-amt">USD $5 <span>/ month</span></div>
+            <p style="font-size:13px; color:#047857; font-weight:700;">Or USD $50 / year (2 Months Free)</p>
+            <ul class="price-list">
+              <li>&#10003; Multi-currency &amp; international tax ready</li>
+              <li>&#10003; 6 languages built in (EN, SW, FR, ES, AR, ZH)</li>
+              <li>&#10003; Windows, Android &amp; Cloud Web access</li>
+              <li>&#10003; International SWIFT &amp; mobile activation</li>
+            </ul>
+          </div>
+          <a href="whatsapp://send?phone=255748108204&text=Hello%20PrimeBiashara%20Support" onclick="return openDirectWhatsApp('255748108204', 'Hello PrimeBiashara Support');" class="btn btn-primary" style="width:100%;">Activate Global Plan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="sec-alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">24/7 Support</span>
+        <h2>Contact &amp; Customer Support</h2>
+        <p>Need onboarding help, custom setup, or enterprise inquiries? Reach us directly.</p>
+      </div>
+      <div class="dl-grid" style="max-width:960px; margin:0 auto;">
+        <div class="card" style="text-align:center;">
+          <h3>&#128222; Direct Phone Call</h3>
+          <p style="margin-bottom:14px;">Speak directly with our support team</p>
+          <a href="tel:+255689073149" class="btn btn-primary">Call 0689 073 149</a>
+        </div>
+        <div class="card" style="text-align:center;">
+          <h3>&#128172; WhatsApp Support</h3>
+          <p style="margin-bottom:14px;">Fast chat, receipts &amp; license activation</p>
+          <a href="whatsapp://send?phone=255748108204&text=Hello%20PrimeBiashara%20Support" onclick="return openDirectWhatsApp('255748108204', 'Hello PrimeBiashara Support');" class="btn" style="background:#16a34a; color:#fff;">WhatsApp +255 748 108 204</a>
+        </div>
+        <div class="card" style="text-align:center;">
+          <h3>&#9993; Official Email</h3>
+          <p style="margin-bottom:14px;">Proposals, enterprise quotes &amp; support</p>
+          <a href="mailto:regnaldwilliam97@gmail.com" class="btn btn-gold" style="word-break:break-all; font-size:12.5px;">regnaldwilliam97@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
   <footer>
-    <strong>PrimeBiashara&trade; Enterprise ERP</strong> &bull; Developed by PrimeBiashara Technologies (Reginald Peter)<br>
-    <span style="font-size:12px;">Windows Desktop &bull; Android Mobile &bull; Cloud Web ERP &bull; Call: 0689 073 149 &bull; WhatsApp: +255 748 108 204 &bull; Email: regnaldwilliam97@gmail.com</span>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <strong style="color:#fff; font-size:17px;">PrimeBiashara&trade; Technologies</strong>
+          <p style="margin-top:8px; max-width:340px;">Independent cloud accounting, inventory, POS, and manufacturing ERP engineered for growing businesses.</p>
+        </div>
+        <div>
+          <strong style="color:#fbbf24;">Direct Contact</strong>
+          <p style="margin-top:8px;">
+            Phone: <a href="tel:+255689073149" style="color:#fff;">0689 073 149</a><br>
+            WhatsApp: <a href="whatsapp://send?phone=255748108204&text=Hello%20PrimeBiashara%20Support" onclick="return openDirectWhatsApp('255748108204', 'Hello PrimeBiashara Support');" style="color:#34d399;">+255 748 108 204</a><br>
+            Email: <a href="mailto:regnaldwilliam97@gmail.com" style="color:#fff;">regnaldwilliam97@gmail.com</a>
+          </p>
+        </div>
+        <div>
+          <strong style="color:#fbbf24;">Payment Channels</strong>
+          <p style="margin-top:8px; font-size:12.5px;">
+            M-Pesa Lipa: 55789430<br>
+            Mixx by Yas: 18104985<br>
+            Airtel Money: 13736561<br>
+            CRDB / NMB: REGINALD PETER
+          </p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        &copy; 2026 PrimeBiashara&trade; Technologies. All Rights Reserved.
+      </div>
+    </div>
   </footer>
 
+  <!-- FLOATING WHATSAPP BUTTON -->
   <a class="wa-float" href="whatsapp://send?phone=255748108204&text=Hello%20PrimeBiashara%20Support" onclick="return openDirectWhatsApp('255748108204', 'Hello PrimeBiashara Support');">&#128172; WhatsApp Support</a>
 
   <script>
+    (function renderIndustryCards() {
+      var stack = document.getElementById('industry-stack');
+      if (!stack) return;
+
+      function unsplashUrl(photoId) {
+        var host = ['images', 'unsplash', 'com'].join('.');
+        return 'https://' + host + '/' + photoId + '?auto=format&fit=crop&w=800&q=80';
+      }
+
+      var editions = [
+        {
+          badge: '01 • Retail & Wholesale',
+          title: 'Neighborhood Shops, Mobile Money Kiosks, Supermarkets & Hardware',
+          desc: 'Built for neighborhood retail shops, mobile money agent kiosks, mini-marts, supermarkets, pharmacies, agro-vets, auto spare parts dealers, and wholesale depots—buy stock in bulk cartons, sacks, or crates and sell in single pieces with fast barcode POS, expiry alerts, and customer credit tracking.',
+                    img: 'retail-shop.jpeg',
+          fallbackImg: unsplashUrl('photo-1604719312566-8912e9227c6a'),
+          gallery: [
+            { label: 'Retail Shops', src: 'retail-shop.jpeg', fallback: unsplashUrl('photo-1604719312566-8912e9227c6a') },
+            { label: 'Agent Kiosks', src: 'agent-booth.jpg', fallback: unsplashUrl('photo-1556742502-ec7c0e9f34b1') },
+            { label: 'POS Checkout', src: unsplashUrl('photo-1556742049-0cfed4f6a45d') },
+            { label: 'Supermarkets', src: unsplashUrl('photo-1578916171728-46686eac8d58') },
+            { label: 'Pharmacies', src: unsplashUrl('photo-1587854692152-cbe660dbde88') }
+          ],
+          bullets: [
+            'Camera & USB Barcode Quick POS',
+            'Automatic Carton-to-Piece Stock',
+            'Customer Credit & Aging Control',
+            'Agent Float & Low-Stock Alerts'
+          ],
+          tags: ['Retail Shops', 'Agent Kiosks', 'Carton → Piece', 'Customer Credit']
+        },
+        {
+          badge: '02 • Production & Factory',
+          title: 'Factories, Beverage Brewers, Bakeries & Workshops',
+          desc: 'Engineered for beverage brewers, juice and water bottlers, bakeries, grain and flour mills, carpentry, welding, and concrete block plants—manage 2-stage Bill of Materials (BOM) from raw ingredients to bulk batches, packaging with caps, labels, and excise stamps, direct labor, power, and machine depreciation.',
+          img: unsplashUrl('photo-1581091226825-a6a2a5aee158'),
+          fallbackImg: unsplashUrl('photo-1581091226825-a6a2a5aee158'),
+          gallery: [
+            { label: 'Assembly & Plant', src: unsplashUrl('photo-1581091226825-a6a2a5aee158') },
+            { label: 'Beverage Bottling', src: unsplashUrl('photo-1565793298595-6a879b1d9492') },
+            { label: 'Commercial Bakery', src: unsplashUrl('photo-1509440159596-0249088772ff') },
+            { label: 'Wood & Carpentry', src: unsplashUrl('photo-1504148455328-c376907d081c') },
+            { label: 'Warehouse Stock', src: unsplashUrl('photo-1586528116311-ad8dd3c8310d') }
+          ],
+          bullets: [
+            'Stage 1: Raw Materials → Bulk Batch',
+            'Stage 2: Bulk → Packaged Crates',
+            'Direct Labor & Overhead Allocation',
+            'Equipment Depreciation Costing'
+          ],
+          tags: ['2-Stage BOM', 'Batch Costing', 'Excise Stamps', 'Depreciation']
+        },
+        {
+          badge: '03 • Petrol Station & Fuel',
+          title: 'Fuel Stations, Lubricants & LPG Gas Depots',
+          desc: 'Designed for petrol stations, service bays, engine lubricant retailers, and LPG cooking gas cylinder depots—record opening and closing pump meter shifts (Petrol, Diesel, Kerosene), underground tank dipstick reconciliations, cylinder exchanges, and corporate transport fleet credit statements.',
+          img: unsplashUrl('photo-1527018601619-a508a2be00cd'),
+          fallbackImg: unsplashUrl('photo-1527018601619-a508a2be00cd'),
+          gallery: [
+            { label: 'Fuel Forecourt', src: unsplashUrl('photo-1527018601619-a508a2be00cd') },
+            { label: 'Pump Metering', src: unsplashUrl('photo-1565043589221-1a6fd9ae45c7') },
+            { label: 'Fleet Transport', src: unsplashUrl('photo-1601584115197-04ecc0da31d7') },
+            { label: 'Engine Lubricants', src: unsplashUrl('photo-1487754180451-c456f719a1fc') },
+            { label: 'Fuel Tankers', src: unsplashUrl('photo-1519003722824-194d4455a60c') }
+          ],
+          bullets: [
+            'Petrol / Diesel / Kerosene Meter Shifts',
+            'Dipstick Evaporation & Variance Log',
+            'Lubricants & LPG Cylinder Stock',
+            'Corporate Fleet Credit Statements'
+          ],
+          tags: ['Dipstick Adj.', 'Pump Shifts', 'Fleet Credit', 'LPG & Oils']
+        },
+        {
+          badge: '04 • Microfinance & Loan Office',
+          title: 'Loan Offices, Savings Groups, Credit Unions & Super Agents',
+          desc: 'Tailored for microfinance institutions, loan offices, community savings groups, credit unions, and mobile money super-agents—track borrower principal and interest schedules, 30/60/90-day overdue aging, member share savings, daily commission earnings, and multi-network mobile and bank agent floats.',
+          img: unsplashUrl('photo-1554224155-6726b3ff858f'),
+          fallbackImg: unsplashUrl('photo-1554224155-6726b3ff858f'),
+          gallery: [
+            { label: 'Loan Accounting', src: unsplashUrl('photo-1554224155-6726b3ff858f') },
+            { label: 'Super Agents', src: 'agent-booth.jpg', fallback: unsplashUrl('photo-1556742502-ec7c0e9f34b1') },
+            { label: 'Savings Groups', src: unsplashUrl('photo-1579621970563-ebec7560ff3e') },
+            { label: 'Client Advisory', src: unsplashUrl('photo-1573164713988-8665fc963095') },
+            { label: 'Branch Audit', src: unsplashUrl('photo-1454165804606-c3d57bc86b40') }
+          ],
+          bullets: [
+            'Borrower Loan & Interest Ledger',
+            '30 / 60 / 90-Day Overdue Aging',
+            'Multi-Network Agent Float Tracking',
+            'Automated Receipt & Balance Reminders'
+          ],
+          tags: ['30/60/90 Aging', 'Loan Ledger', 'Agent Float', 'Savings & Credit']
+        },
+        {
+          badge: '05 • Tourism & Hospitality',
+          title: 'Tour Operators, Safari Lodges, Hotels & Restaurants',
+          desc: 'Made for tour operators, safari companies, hotels, tented lodges, guest houses, restaurants, cafes, and bars—issue multi-currency USD, EUR, KES, and TZS proforma invoices, track park fees, fuel, and net profit per itinerary, and manage guest room folios and restaurant bar POS offline.',
+          img: unsplashUrl('photo-1516426122078-c23e76319801'),
+          fallbackImg: unsplashUrl('photo-1516426122078-c23e76319801'),
+          gallery: [
+            { label: 'Safari Tours', src: unsplashUrl('photo-1516426122078-c23e76319801') },
+            { label: 'Hotels & Lodges', src: unsplashUrl('photo-1566073771259-6a8506099945') },
+            { label: 'Restaurants', src: unsplashUrl('photo-1517248135467-4c7edcad34c4') },
+            { label: 'Bush Camps', src: unsplashUrl('photo-1493246507139-91e8fad9978e') },
+            { label: 'Cafes & Bars', src: unsplashUrl('photo-1554118811-1e0d58224f24') }
+          ],
+          bullets: [
+            'Multi-Currency Invoicing (USD/EUR)',
+            'Per-Trip & Safari Profit Tracking',
+            'Hotel Room & Restaurant POS',
+            'Instant Branded Proforma PDFs'
+          ],
+          tags: ['USD / EUR Billing', 'Trip Profit', 'Proforma PDF', 'Hotel & Lodge']
+        },
+        {
+          badge: '06 • Services & Construction',
+          title: 'Contractors, Engineering Sites, Schools & Clinics',
+          desc: 'Built for civil and building contractors, engineering sites, schools, colleges, clinics, dispensaries, logistics transporters, and consultancies—track site-by-site project profitability, contractor BOQ quotes, worker petty cash imprest, student tuition installments, and clinic patient billing.',
+          img: unsplashUrl('photo-1504307651254-35680f356dfd'),
+          fallbackImg: unsplashUrl('photo-1504307651254-35680f356dfd'),
+          gallery: [
+            { label: 'Construction Sites', src: unsplashUrl('photo-1504307651254-35680f356dfd') },
+            { label: 'Clinics & Health', src: unsplashUrl('photo-1519494026892-80bbd2d6fd0d') },
+            { label: 'Schools & Offices', src: unsplashUrl('photo-1503676260728-1c00da094a0b') },
+            { label: 'Cargo & Logistics', src: unsplashUrl('photo-1586528116311-ad8dd3c8310d') },
+            { label: 'Consultancies', src: unsplashUrl('photo-1497366216548-37526070297c') }
+          ],
+          bullets: [
+            'Site & Project Cost Center Tracking',
+            'Contractor BOQ & Milestone Billing',
+            'Staff Imprest & Petty Cash Control',
+            'Full Double-Entry Audit Trail'
+          ],
+          tags: ['Project Costing', 'BOQ Quotes', 'Site Imprest', 'Schools & Clinics']
+        }
+      ];
+
+      stack.innerHTML = '';
+      editions.forEach(function(item) {
+        var row = document.createElement('div');
+        row.className = 'ind-row';
+
+           var subHtml = item.gallery.map(function(g) {
+      var fb = g.fallback || item.fallbackImg || item.img;
+      var altExt = g.src.indexOf('.jpg') !== -1 ? g.src.replace('.jpg', '.jpeg') : g.src.replace('.jpeg', '.jpg');
+      var errHandler = 'if(this.dataset.tried!=\'1\'){this.dataset.tried=\'1\';this.src=\'' + altExt + '\';}else{this.onerror=null;this.src=\'' + fb + '\';}';
+      return '<div class="ind-sub-item" title="Click to preview ' + g.label + '" onclick="var m=this.closest(\'.ind-media-col\').querySelector(\'.ind-main-photo img\'); m.dataset.tried=\'\'; m.onerror=function(){' + errHandler + '}; m.src=\'' + g.src + '\';">' +
+               '<img src="' + g.src + '" alt="' + g.label + '" loading="lazy" onerror="' + errHandler + '">' +
+               '<span class="ind-sub-label">' + g.label + '</span>' +
+             '</div>';
+    }).join('');
+
+    var bulletsHtml = item.bullets.map(function(b) {
+      return '<li>' + b + '</li>';
+    }).join('');
+
+    var tagsHtml = item.tags.map(function(t) {
+      return '<span>' + t + '</span>';
+    }).join('');
+
+    var mainAltExt = item.img.indexOf('.jpg') !== -1 ? item.img.replace('.jpg', '.jpeg') : item.img.replace('.jpeg', '.jpg');
+    var mainErrHandler = 'if(this.dataset.tried!=\'1\'){this.dataset.tried=\'1\';this.src=\'' + mainAltExt + '\';}else{this.onerror=null;this.src=\'' + item.fallbackImg + '\';}';
+
+    row.innerHTML =
+      '<div class="ind-media-col">' +
+        '<div class="ind-main-photo">' +
+          '<img src="' + item.img + '" alt="' + item.title + '" loading="lazy" onerror="' + mainErrHandler + '">' +
+          '<div class="ind-photo-overlay"></div>' +
+          '<span class="ind-badge-pill">' + item.badge + '</span>' +
+        '</div>' +
+        '<div class="ind-sub-gallery">' + subHtml + '</div>' +
+      '</div>' +
+      '<div class="ind-content">' +
+        '<h3>' + item.title + '</h3>' +
+        '<p>' + item.desc + '</p>' +
+        '<ul class="ind-bullets">' + bulletsHtml + '</ul>' +
+        '<div class="ind-tags">' + tagsHtml + '</div>' +
+      '</div>'; 
+
+        stack.appendChild(row);
+      });
+    })();
+
     function openDirectWhatsApp(phone, message) {
       var text = encodeURIComponent(message || 'Hello PrimeBiashara Support');
       var appUrl = 'whatsapp://send?phone=' + phone + '&text=' + text;
