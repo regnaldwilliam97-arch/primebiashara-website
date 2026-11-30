@@ -363,9 +363,9 @@
       box-shadow: 0 8px 20px rgba(0,0,0,0.28); font-size: 14px; z-index: 200;
     }
     .wa-float:hover { background: #15803d; }
-          @media (max-width: 960px) {
+        @media (max-width: 960px) {
       html, body { max-width: 100%; overflow-x: hidden; }
-      .hero-grid, .features-grid, .dl-grid, .price-grid, .foot-grid { grid-template-columns: 1fr; }
+      .hero-grid, .features-grid, .dl-grid, .price-grid { grid-template-columns: 1fr; }
       .ind-row, .ind-row:nth-child(even) { grid-template-columns: 1fr; }
       .ind-row:nth-child(even) .ind-media-col { order: 1; border-left: none; }
       .ind-row:nth-child(even) .ind-content { order: 2; }
@@ -382,8 +382,18 @@
       }
       .nav-links a { font-size: 12.5px; }
       .nav-cta .btn { padding: 8px 12px; font-size: 12px; }
-      footer { padding: 36px 0 84px; }
-      .foot-grid { gap: 20px; }
+
+      /* Keep 24/7 Support & Footer in 3 PC-style columns on mobile */
+      #contact .dl-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      #contact .card { padding: 12px 8px; }
+      #contact .card h3 { font-size: 12.5px; }
+      #contact .card p { font-size: 10.5px; margin-bottom: 10px; }
+      #contact .card .btn { padding: 7px 6px; font-size: 10px; width: 100%; }
+
+      footer { padding: 32px 0 84px; font-size: 11px; }
+      .foot-grid { grid-template-columns: 1.1fr 1fr 1fr; gap: 10px; }
+      .foot-grid strong { font-size: 12.5px !important; }
+      .foot-grid p { font-size: 10.5px !important; line-height: 1.45; }
     }
 
   </style>
