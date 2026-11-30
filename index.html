@@ -401,6 +401,16 @@
         <a href="#downloads" class="btn btn-gold">Start 30-Day Free Trial</a>
       </div>
     </div>
+      <script>
+    (function fitDesktopToMobile() {
+      var sw = window.screen.width || window.innerWidth;
+      if (sw < 1180) {
+        var scale = (sw / 1180).toFixed(4);
+        var vp = document.querySelector('meta[name="viewport"]');
+        if (vp) vp.setAttribute('content', 'width=1180, initial-scale=' + scale + ', minimum-scale=' + scale);
+      }
+    })();
+  </script>
   </header>
 
   <!-- HERO SECTION -->
