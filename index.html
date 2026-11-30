@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1180">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PrimeBiashara&trade; Enterprise ERP | Accounting, POS, Inventory &amp; Manufacturing Software</title>
   <meta name="description" content="Download PrimeBiashara&trade; Enterprise ERP for Windows and Android. Cloud &amp; Offline Accounting, POS, Retail Carton-to-Piece Inventory, Petrol Station, Microfinance, Hotel &amp; Manufacturing BOM with a 30-Day Free Trial.">
   <meta name="keywords" content="PrimeBiashara, Accounting Software Tanzania, POS Software East Africa, Inventory ERP, Manufacturing BOM, Petrol Station Software, Microfinance Software, Retail Management Software, Windows Accounting App, Android POS APK">
@@ -371,6 +371,24 @@
       .ind-main-photo { height: 320px; }
     }
   </style>
+    <style>
+    @media (max-width: 1179px) {
+      html, body { width: 1180px; overflow-x: hidden; }
+    }
+  </style>
+  <script>
+    function applyMobileDesktopZoom() {
+      var w = document.documentElement.clientWidth || window.innerWidth;
+      if (w < 1180) {
+        document.documentElement.style.zoom = (w / 1180);
+      } else {
+        document.documentElement.style.zoom = 1;
+      }
+    }
+    window.addEventListener('DOMContentLoaded', applyMobileDesktopZoom);
+    window.addEventListener('resize', applyMobileDesktopZoom);
+  </script>
+</head>
 </head>
 <body>
 
@@ -401,16 +419,6 @@
         <a href="#downloads" class="btn btn-gold">Start 30-Day Free Trial</a>
       </div>
     </div>
-      <script>
-    (function fitDesktopToMobile() {
-      var sw = window.screen.width || window.innerWidth;
-      if (sw < 1180) {
-        var scale = (sw / 1180).toFixed(4);
-        var vp = document.querySelector('meta[name="viewport"]');
-        if (vp) vp.setAttribute('content', 'width=1180, initial-scale=' + scale + ', minimum-scale=' + scale);
-      }
-    })();
-  </script>
   </header>
 
   <!-- HERO SECTION -->
