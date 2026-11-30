@@ -363,22 +363,14 @@
       box-shadow: 0 8px 20px rgba(0,0,0,0.28); font-size: 14px; z-index: 200;
     }
     .wa-float:hover { background: #15803d; }
-
-    @media (max-width: 960px) {
-      body { min-width: 980px; }
+      @media (max-width: 960px) {
+      html, body { max-width: 100%; overflow-x: hidden; }
+      .hero-grid, .features-grid, .dl-grid, .price-grid, .foot-grid { grid-template-columns: 1fr; }
       .ind-row, .ind-row:nth-child(even) { grid-template-columns: 1fr; }
       .ind-row:nth-child(even) .ind-media-col { order: 1; border-left: none; }
       .ind-row:nth-child(even) .ind-content { order: 2; }
       .ind-media-col { border-right: none; border-bottom: 3px solid var(--pb-gold); }
       .ind-bullets { grid-template-columns: 1fr; }
-      .nav-links {
-        order: 3;
-        width: 100%;
-        justify-content: space-between;
-        gap: 10px;
-        padding-top: 8px;
-        border-top: 1px solid rgba(255, 255, 255, 0.15);
-      }
       .nav-links {
         order: 3;
         width: 100%;
@@ -389,6 +381,7 @@
         border-top: 1px solid rgba(255, 255, 255, 0.15);
       }
       .nav-links a { font-size: 12.5px; }
+    }
   </style>
 </head>
 <body>
