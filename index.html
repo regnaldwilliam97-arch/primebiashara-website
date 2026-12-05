@@ -99,16 +99,19 @@
     }
     .nav-wrap {
       display: flex; align-items: center; justify-content: space-between;
-      min-height: 68px; padding: 8px 0; flex-wrap: nowrap; gap: 12px;
+      padding: 10px 0 8px; flex-wrap: wrap; gap: 8px 14px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; color: #fff; flex-shrink: 0; }
-    .brand-title { font-weight: 900; font-size: 17px; letter-spacing: -0.3px; white-space: nowrap; }
-    .brand-sub { font-size: 10.5px; color: #fde68a; font-weight: 600; display: block; margin-top: -2px; white-space: nowrap; }
-    .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: nowrap; }
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; order: 1; }
+    .brand-title { font-weight: 900; font-size: 17.5px; letter-spacing: -0.3px; }
+    .brand-sub { font-size: 11px; color: #fde68a; font-weight: 600; display: block; margin-top: -2px; }
+    .nav-cta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; order: 2; }
+    .nav-cta .btn { padding: 8px 13px; font-size: 12.5px; white-space: nowrap; }
+    .nav-links {
+      order: 3; width: 100%; display: flex; gap: 20px; align-items: center;
+      flex-wrap: wrap; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
     .nav-links a { color: #e2e8f0; font-size: 13px; font-weight: 600; transition: color 0.15s; white-space: nowrap; }
     .nav-links a:hover { color: #fde047; }
-    .nav-cta { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
-    .nav-cta .btn { padding: 9px 13px; font-size: 12.5px; white-space: nowrap; }
 
     /* BUTTONS */
     .btn {
@@ -334,8 +337,10 @@
         order: 3; width: 100%; justify-content: flex-start; flex-wrap: wrap;
         gap: 14px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.15);
       }
-      .nav-links a { font-size: 12.5px; }
-      .nav-cta .btn { padding: 8px 12px; font-size: 12px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 12px; }
+      .nav-cta { width: 100%; justify-content: flex-start; }
+      .nav-cta .btn { padding: 7px 10px; font-size: 11.5px; }
       #contact .dl-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
       #contact .card { padding: 12px 8px; }
       #contact .card h3 { font-size: 12.5px; justify-content: center; }
@@ -1326,17 +1331,28 @@
     window.LP_DICT['Why PrimeBiashara'] = { sw: 'Kwa Nini PrimeBiashara', fr: 'Pourquoi PrimeBiashara', es: 'Por Qué PrimeBiashara', ar: 'لماذا PrimeBiashara', zh: '为何选择我们' };
     window.LP_DICT['FAQ'] = { sw: 'Maswali (FAQ)', fr: 'FAQ', es: 'Preguntas (FAQ)', ar: 'الأسئلة الشائعة', zh: '常见问题' };
 
-    window.switchLandingLang = function (lang) {
+        window.switchLandingLang = function (lang) {
       var code = (window.LP_DICT && window.LP_DICT['Features'] && window.LP_DICT['Features'][lang]) ? lang : 'en';
       try { localStorage.setItem('pb_lang', code); } catch (e) {}
       document.documentElement.lang = code;
       document.documentElement.dir = (code === 'ar') ? 'rtl' : 'ltr';
 
-      var skip = { SCRIPT: 1, STYLE: 1, SELECT: 1, OPTION: 1, CODE: 1 };
+      var skip = { SCRIPT: 1, STYLE: 1, SELECT: 1, OPTION: 1, CODE: 1, SVG: 1, PATH: 1, POLYLINE: 1, LINE: 1, RECT: 1, CIRCLE: 1 };
       var inlineTags = { SPAN: 1, STRONG: 1, CODE: 1, EM: 1, B: 1, SVG: 1 };
+
+      function findDictEntry(str) {
+        if (window.LP_DICT[str]) return window.LP_DICT[str];
+        var normDash = str.replace(/[\u2013\u2014]/g, '—');
+        if (window.LP_DICT[normDash]) return window.LP_DICT[normDash];
+        var noCheck = str.replace(/^[\u2713✓•\s]+/, '').trim();
+        if (window.LP_DICT[noCheck]) return window.LP_DICT[noCheck];
+        if (window.LP_DICT['✓ ' + noCheck]) return window.LP_DICT['✓ ' + noCheck];
+        return null;
+      }
 
       document.querySelectorAll('header *, section *, footer *').forEach(function (el) {
         if (skip[el.tagName]) return;
+        if (el.closest('svg')) return;
         if (el.parentElement && el.parentElement.dataset && el.parentElement.dataset.lpEn) return;
 
         var hasBlockChild = false;
@@ -1352,12 +1368,13 @@
           el.dataset.lpEnHtml = el.innerHTML;
         }
         var key = el.dataset.lpEn;
-        var entry = window.LP_DICT[key];
 
         if (code === 'en') {
           el.innerHTML = el.dataset.lpEnHtml;
           return;
         }
+
+        var entry = findDictEntry(key);
         if (!entry || !entry[code]) return;
 
         var svgEl = el.querySelector(':scope > svg');
