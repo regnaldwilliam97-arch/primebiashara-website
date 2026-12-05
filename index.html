@@ -59,6 +59,14 @@
               "@type": "Answer",
               "text": "Yes. PrimeBiashara includes built-in fiscal receipt QR signing hooks for TRA VFD, KRA eTIMS, URA EFRIS, and RRA EBM, plus automated PAYE and NSSF/RSSB/CNSS payroll calculators for Tanzania, Kenya, Uganda, Rwanda, and DRC."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if two cashiers sell the last item offline at the same time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PrimeBiashara's conflict-free offline sync engine processes both receipts without stalling the queue and automatically flags a Stock Variance Alert in the audit log for manager review."
+            }
           }
         ]
       }
@@ -686,9 +694,13 @@
             <summary style="font-weight:800; color:#064e3b; cursor:pointer;">How do I renew my license after the 30-day free trial?</summary>
             <p style="margin-top:8px; font-size:13.5px; color:#475569;">Click <strong>Renew / Activate Subscription License</strong> on the app sign-in screen, pay via M-Pesa Lipa Namba, Mixx by Yas, Airtel Money, CRDB, NMB, or SWIFT, and enter your Transaction ID for instant automatic activation.</p>
           </details>
-          <details style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:14px 16px;">
+           <details style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:14px 16px;">
             <summary style="font-weight:800; color:#064e3b; cursor:pointer;">Can I migrate my existing shop or warehouse stock from Excel?</summary>
             <p style="margin-top:8px; font-size:13.5px; color:#475569;">Yes. Open <strong>Items &amp; Services &rarr; Enter Bulk Opening Stock</strong>, download the industry Excel template, and upload your <code>.xlsx</code>, <code>.xls</code>, or <code>.csv</code> file to import hundreds of products in seconds.</p>
+          </details>
+          <details style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:14px 16px;">
+            <summary style="font-weight:800; color:#064e3b; cursor:pointer;">What happens if two cashiers sell the last item offline at the same time?</summary>
+            <p style="margin-top:8px; font-size:13.5px; color:#475569;">PrimeBiashara&rsquo;s conflict-free offline sync engine posts both sales smoothly when internet returns without freezing the queue, and automatically logs a <strong>Stock Variance Alert</strong> for manager review.</p>
           </details>
         </div>
       </div>
@@ -1333,8 +1345,21 @@
 
     window.LP_DICT['Why PrimeBiashara'] = { sw: 'Kwa Nini PrimeBiashara', fr: 'Pourquoi PrimeBiashara', es: 'Por Qué PrimeBiashara', ar: 'لماذا PrimeBiashara', zh: '为何选择我们' };
     window.LP_DICT['FAQ'] = { sw: 'Maswali (FAQ)', fr: 'FAQ', es: 'Preguntas (FAQ)', ar: 'الأسئلة الشائعة', zh: '常见问题' };
-
-        window.switchLandingLang = function (lang) {
+    window.LP_DICT['What happens if two cashiers sell the last item offline at the same time?'] = {
+      sw: 'Je, nini hutokea endapo keshia wawili watauza bidhaa ya mwisho bila intaneti kwa wakati mmoja?',
+      fr: 'Que se passe-t-il si deux caissiers vendent le dernier article hors ligne en même temps ?',
+      es: '¿Qué sucede si dos cajeros venden el último artículo sin conexión al mismo tiempo?',
+      ar: 'ماذا يحدث إذا باع أمينا صندوق آخر قطعة دون اتصال بالإنترنت في نفس الوقت؟',
+      zh: '如果两名收银员在断网时同时卖出最后一件商品怎么办？',
+    };
+    window.LP_DICT['PrimeBiashara’s conflict-free offline sync engine posts both sales smoothly when internet returns without freezing the queue, and automatically logs a Stock Variance Alert for manager review.'] = {
+      sw: 'Mfumo wa PrimeBiashara husawazisha mauzo yote mawili bila kukwama mara tu intaneti inaporudi, na kuweka tahadhari ya Tofauti ya Stoo (Stock Variance Alert) kwa ajili ya ukaguzi wa meneja.',
+      fr: 'Le moteur de synchronisation hors ligne sans conflit de PrimeBiashara enregistre les deux ventes sans bloquer la file et crée automatiquement une alerte d’écart de stock pour le gérant.',
+      es: 'El motor de sincronización sin conflictos de PrimeBiashara registra ambas ventas al volver internet sin detener la cola y crea una alerta de variación de inventario para el gerente.',
+      ar: 'يقوم محرك المزامنة الخالي من التعارض في PrimeBiashara بترحيل كلا المبيعتين بسلاسة عند عودة الإنترنت دون إيقاف القائمة، ويسجل تلقائيًا تنبيه فرق المخزون لمراجعة المدير.',
+      zh: 'PrimeBiashara 的无冲突离线同步引擎会在恢复联网后顺畅同步两笔销售记录而不会卡死队列，并自动生成库存差异预警供店长核查。',
+    };
+ window.switchLandingLang = function (lang) {
       var code = (window.LP_DICT && window.LP_DICT['Features'] && window.LP_DICT['Features'][lang]) ? lang : 'en';
       try { localStorage.setItem('pb_lang', code); } catch (e) {}
       document.documentElement.lang = code;
