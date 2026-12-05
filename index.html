@@ -1350,9 +1350,10 @@
         return null;
       }
 
-      document.querySelectorAll('header *, section *, footer *').forEach(function (el) {
+        document.querySelectorAll('header *, section *, footer *').forEach(function (el) {
         if (skip[el.tagName]) return;
         if (el.closest('svg')) return;
+        if (el.tagName === 'DIV' && el.children.length > 0) return;
         if (el.parentElement && el.parentElement.dataset && el.parentElement.dataset.lpEn) return;
 
         var hasBlockChild = false;
