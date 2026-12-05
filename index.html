@@ -211,12 +211,11 @@
     .card p { font-size: 13.5px; color: var(--pb-muted); }
 
     /* HORIZONTAL INDUSTRY EDITIONS */
-    .ind-stack {
+     .ind-stack {
       display: flex;
       flex-direction: column;
       gap: 30px;
-      max-width: 1100px;
-      margin: 0 auto;
+      width: 100%;
     }
     .ind-row {
       display: grid;
@@ -299,7 +298,7 @@
     .dl-card p { font-size: 13.5px; color: var(--pb-muted); margin-bottom: 18px; }
 
     /* PRICING */
-    .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 1020px; margin: 0 auto; }
+    .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; width: 100%; }
     .price-card {
       background: #fff; border: 2px solid var(--pb-border); border-radius: 12px; padding: 28px;
       display: flex; flex-direction: column; justify-content: space-between;
@@ -402,7 +401,7 @@
       <div>
         <div class="hero-pill">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-          30-Day Free Trial &mdash; Instant Setup, No Credit Card Required
+          <span>30-Day Free Trial &mdash; Instant Setup, No Credit Card Required</span>
         </div>
         <h1>Complete <span>Accounting, POS &amp; Factory ERP</span> Built for Modern Businesses</h1>
         <p>Built for retail shops, wholesalers, factories, petrol stations, microfinance offices, hotels, and contractors across East Africa. Manage double-entry ledgers, barcode POS, carton-to-piece stock, and TRA VAT from Windows, Android, or Web&mdash;even offline.</p>
@@ -676,7 +675,7 @@
       </div>
 
       <!-- FREQUENTLY ASKED QUESTIONS -->
-      <div id="faq" style="max-width:860px; margin:52px auto 0; scroll-margin-top:90px;">
+      <div id="faq" style="width:100%; margin-top:52px; scroll-margin-top:90px;">
         <h3 style="text-align:center; font-size:22px; font-weight:900; color:#022c22; margin-bottom:18px;">Frequently Asked Questions</h3>
         <div style="display:flex; flex-direction:column; gap:10px;">
           <details style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:14px 16px;">
@@ -703,7 +702,7 @@
         <h2>Contact &amp; Customer Support</h2>
         <p>Need onboarding help, custom setup, or enterprise inquiries? Reach us directly.</p>
       </div>
-        <div class="dl-grid" style="max-width:960px; margin:0 auto;">
+        <div class="dl-grid" style="width:100%;">
         <div class="card" style="text-align:center;">
           <h3 style="justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Direct Phone Call</h3>
           <p style="margin-bottom:14px;">Speak directly with our support team</p>
@@ -1376,7 +1375,7 @@
       document.querySelectorAll('header *, section *, footer *').forEach(function (el) {
         if (skip[el.tagName]) return;
         if (el.closest('svg')) return;
-        if (el.tagName === 'DIV' && (el.children.length > 1 || (el.children.length === 1 && el.children[0].tagName !== 'SVG'))) return;
+        if (el.tagName === 'DIV' && el.children.length > 0) return;
         if (el.parentElement && el.parentElement.dataset && el.parentElement.dataset.lpEn) return;
 
         var hasBlockChild = false;
