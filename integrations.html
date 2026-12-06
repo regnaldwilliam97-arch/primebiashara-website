@@ -36,10 +36,10 @@
     <p class="sub" data-tr="sub">PrimeBiashara™ connects directly with East &amp; Central African fiscal authorities, mobile money gateways, commercial banks, and online storefronts.</p>
 
     <div class="grid">
-      <div class="card">
+    <div class="card">
         <h2 data-tr="c1">1. Fiscal EFD / VFD / eTIMS QR Signing</h2>
         <p data-tr="c1p">Configure your Taxpayer TIN/PIN in My Company &amp; VAT to generate verifiable fiscal receipt numbers and scannable QR codes at POS checkout:</p>
-        <ul>
+        <ul data-tr="c1ul">
           <li><strong>Tanzania:</strong> TRA VFD (Virtual Fiscal Device)</li>
           <li><strong>Kenya:</strong> KRA eTIMS (OSCU / VSCU)</li>
           <li><strong>Uganda:</strong> URA EFRIS</li>
@@ -50,7 +50,7 @@
       <div class="card" style="border-top-color:#d97706;">
         <h2 data-tr="c2">2. Mobile Money &amp; Bank Webhooks + STK Push</h2>
         <p data-tr="c2p">Receive real-time payment notifications and auto-reconcile customer receivables (A/R) from Vodacom M-Pesa, Mixx by Yas, Airtel Money, CRDB, NMB, Selcom, and AzamPay.</p>
-        <ul>
+        <ul data-tr="c2ul">
           <li>Webhook Endpoint: <code>POST /api/webhooks/mobile-money/:bizCode</code></li>
           <li>STK Push Prompt: <code>POST /api/payments/stk-push</code></li>
         </ul>
@@ -59,7 +59,7 @@
       <div class="card">
         <h2 data-tr="c3">3. WooCommerce &amp; Shopify Store Sync</h2>
         <p data-tr="c3p">Connect your online store webhook to automatically import web checkout orders into PrimeBiashara Sales Orders and synchronize inventory levels.</p>
-        <ul>
+        <ul data-tr="c3ul">
           <li>Store Webhook: <code>POST /api/webhooks/ecommerce/:bizCode</code></li>
           <li>Supports WooCommerce Order Created &amp; Shopify Order Webhooks</li>
         </ul>
@@ -78,14 +78,38 @@
       c2: { en: '2. Mobile Money & Bank Webhooks + STK Push', sw: '2. Malipo ya Simu & Benki (Webhooks + STK Push)', fr: '2. Webhooks Mobile Money & Banque + STK Push', es: '2. Webhooks de Dinero Móvil y Banco + STK Push', ar: '2. إشعارات الدفع الفوري للمحافظ والبنوك', zh: '2. 移动支付与银行自动回调及快捷付款' },
       c2p: { en: 'Receive real-time payment notifications and auto-reconcile customer receivables (A/R) from Vodacom M-Pesa, Mixx by Yas, Airtel Money, CRDB, NMB, Selcom, and AzamPay.', sw: 'Pokea taarifa za malipo papo hapo na ulinganishe madeni ya wateja kutoka Vodacom M-Pesa, Mixx by Yas, Airtel Money, CRDB, NMB, Selcom, na AzamPay.', fr: 'Recevez les paiements en temps réel et rapprochez automatiquement les créances depuis M-Pesa, Mixx by Yas, Airtel Money, CRDB et NMB.', es: 'Reciba notificaciones de pago en vivo y concilie cuentas por cobrar desde M-Pesa, Mixx by Yas, Airtel Money, CRDB y NMB.', ar: 'استقبل إشعارات الدفع الفورية وقم بتسوية ذمم العملاء تلقائيًا من المحافظ والبنوك:', zh: '实时接收移动支付与商业银行入账通知，并自动核销客户应收账款：' },
       c3: { en: '3. WooCommerce & Shopify Store Sync', sw: '3. Muunganisho wa Duka la Mtandaoni (WooCommerce & Shopify)', fr: '3. Synchronisation Boutique WooCommerce & Shopify', es: '3. Sincronización de Tienda WooCommerce y Shopify', ar: '3. مزامنة المتاجر الإلكترونية WooCommerce و Shopify', zh: '3. WooCommerce 与 Shopify 独立站订单同步' },
-      c3p: { en: 'Connect your online store webhook to automatically import web checkout orders into PrimeBiashara Sales Orders and synchronize inventory levels.', sw: 'Unganisha duka lako la mtandaoni kuingiza oda za wateja moja kwa moja kwenye PrimeBiashara na kusawazisha stoo.', fr: 'Connectez votre boutique en ligne pour importer automatiquement les commandes web et synchroniser les stocks.', es: 'Conecte su tienda en línea para importar pedidos automáticamente y sincronizar el inventario.', ar: 'اربط متجرك الإلكتروني لاستيراد الطلبات تلقائيًا ومزامنة المخزون:', zh: '绑定您的网店回调地址，自动将线上订单同步至 PrimeBiashara 销售订单并更新库存：' }
+      c3p: { en: 'Connect your online store webhook to automatically import web checkout orders into PrimeBiashara Sales Orders and synchronize inventory levels.', sw: 'Unganisha duka lako la mtandaoni kuingiza oda za wateja moja kwa moja kwenye PrimeBiashara na kusawazisha stoo.', fr: 'Connectez votre boutique en ligne pour importer automatiquement les commandes web et synchroniser les stocks.', es: 'Conecte su tienda en línea para importar pedidos automáticamente y sincronizar el inventario.', ar: 'اربط متجرك الإلكتروني لاستيراد الطلبات تلقائيًا ومزامنة المخزون:', zh: '绑定您的网店回调地址，自动将线上订单同步至 PrimeBiashara 销售订单并更新库存：' },
+      c1ul: {
+        en: '<li><strong>Tanzania:</strong> TRA VFD (Virtual Fiscal Device)</li><li><strong>Kenya:</strong> KRA eTIMS (OSCU / VSCU)</li><li><strong>Uganda:</strong> URA EFRIS</li><li><strong>Rwanda:</strong> RRA EBM v2</li>',
+        sw: '<li><strong>Tanzania:</strong> TRA VFD (Kifaa cha Kodi cha Mtandaoni)</li><li><strong>Kenya:</strong> KRA eTIMS (OSCU / VSCU)</li><li><strong>Uganda:</strong> URA EFRIS</li><li><strong>Rwanda:</strong> RRA EBM v2</li>',
+        fr: '<li><strong>Tanzanie :</strong> TRA VFD (Dispositif Fiscal Virtuel)</li><li><strong>Kenya :</strong> KRA eTIMS (OSCU / VSCU)</li><li><strong>Ouganda :</strong> URA EFRIS</li><li><strong>Rwanda :</strong> RRA EBM v2</li>',
+        es: '<li><strong>Tanzania:</strong> TRA VFD (Dispositivo Fiscal Virtual)</li><li><strong>Kenia:</strong> KRA eTIMS (OSCU / VSCU)</li><li><strong>Uganda:</strong> URA EFRIS</li><li><strong>Ruanda:</strong> RRA EBM v2</li>',
+        ar: '<li><strong>تنزانيا:</strong> TRA VFD (جهاز الضرائب الافتراضي)</li><li><strong>كينيا:</strong> KRA eTIMS (OSCU / VSCU)</li><li><strong>أوغندا:</strong> URA EFRIS</li><li><strong>رواندا:</strong> RRA EBM v2</li>',
+        zh: '<li><strong>坦桑尼亚：</strong> TRA VFD（虚拟税控设备）</li><li><strong>肯尼亚：</strong> KRA eTIMS (OSCU / VSCU)</li><li><strong>乌干达：</strong> URA EFRIS</li><li><strong>卢旺达：</strong> RRA EBM v2</li>',
+      },
+      c2ul: {
+        en: '<li>Webhook Endpoint: <code>POST /api/webhooks/mobile-money/:bizCode</code></li><li>STK Push Prompt: <code>POST /api/payments/stk-push</code></li>',
+        sw: '<li>Kiungo cha Webhook: <code>POST /api/webhooks/mobile-money/:bizCode</code></li><li>Ombi la Malipo (STK Push): <code>POST /api/payments/stk-push</code></li>',
+        fr: '<li>Point de terminaison Webhook : <code>POST /api/webhooks/mobile-money/:bizCode</code></li><li>Invite STK Push : <code>POST /api/payments/stk-push</code></li>',
+        es: '<li>Endpoint Webhook: <code>POST /api/webhooks/mobile-money/:bizCode</code></li><li>Solicitud STK Push: <code>POST /api/payments/stk-push</code></li>',
+        ar: '<li>رابط Webhook: <code>POST /api/webhooks/mobile-money/:bizCode</code></li><li>طلب الدفع الفوري (STK Push): <code>POST /api/payments/stk-push</code></li>',
+        zh: '<li>回调接口地址：<code>POST /api/webhooks/mobile-money/:bizCode</code></li><li>快捷付款请求 (STK Push)：<code>POST /api/payments/stk-push</code></li>',
+      },
+      c3ul: {
+        en: '<li>Store Webhook: <code>POST /api/webhooks/ecommerce/:bizCode</code></li><li>Supports WooCommerce Order Created &amp; Shopify Order Webhooks</li>',
+        sw: '<li>Webhook ya Duka: <code>POST /api/webhooks/ecommerce/:bizCode</code></li><li>Inasaidia Oda za WooCommerce na Shopify</li>',
+        fr: '<li>Webhook Boutique : <code>POST /api/webhooks/ecommerce/:bizCode</code></li><li>Prend en charge les webhooks WooCommerce et Shopify</li>',
+        es: '<li>Webhook de Tienda: <code>POST /api/webhooks/ecommerce/:bizCode</code></li><li>Compatible con Webhooks de WooCommerce y Shopify</li>',
+        ar: '<li>رابط المتجر (Webhook): <code>POST /api/webhooks/ecommerce/:bizCode</code></li><li>يدعم إشعارات طلبات WooCommerce و Shopify</li>',
+        zh: '<li>网店回调地址：<code>POST /api/webhooks/ecommerce/:bizCode</code></li><li>支持 WooCommerce 订单创建与 Shopify 订单回调</li>',
+      }
     };
     function setDocLang(l) {
       document.documentElement.lang = l;
       document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
       document.querySelectorAll('[data-tr]').forEach(function (el) {
         var k = el.getAttribute('data-tr');
-        if (D[k] && D[k][l]) el.textContent = D[k][l];
+        if (D[k] && D[k][l]) el.innerHTML = D[k][l];
       });
     }
   </script>
