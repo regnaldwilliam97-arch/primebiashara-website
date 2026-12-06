@@ -62,7 +62,7 @@
       document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
       document.querySelectorAll('[data-tr]').forEach(function (el) {
         var k = el.getAttribute('data-tr');
-        if (P[k] && P[k][l]) el.textContent = P[k][l];
+        if (P[k] && P[k][l]) el.innerHTML = P[k][l];
       });
     }
   </script>
