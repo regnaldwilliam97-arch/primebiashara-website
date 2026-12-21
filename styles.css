@@ -248,3 +248,61 @@ footer {
 .ind-sub-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
 .ind-sub-item:hover img { transform: scale(1.08); }
 .ind-sub-label { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(2, 44, 34, 0.82); color: #f8fafc; font-size: 9.5px; font-weight: 700; padding: 2px 5px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* PRO EXECUTIVE POLISH */
+header { background: rgba(2, 44, 34, 0.98); border-bottom: 2px solid var(--pb-gold); }
+.nav-wrap { padding: 14px 0; flex-wrap: nowrap; gap: 20px; }
+.nav-links {
+  order: 2; width: auto; padding-top: 0; border-top: none;
+  gap: 24px; margin: 0 auto;
+}
+.nav-cta { order: 3; }
+
+.hero { padding: 80px 0 88px; }
+.hero-grid { gap: 48px; }
+
+.trust-strip {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 28px 0;
+}
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+.trust-item { padding: 6px 12px; border-right: 1px solid #e2e8f0; }
+.trust-item:last-child { border-right: none; }
+.trust-item strong {
+  display: block; font-size: 24px; font-weight: 900;
+  color: var(--pb-primary); letter-spacing: -0.5px; line-height: 1.2;
+}
+.trust-item span {
+  display: block; font-size: 12.5px; font-weight: 700;
+  color: var(--pb-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.4px;
+}
+
+section { padding: 84px 0; }
+.sec-head { margin-bottom: 52px; }
+.sec-head h2 { font-size: 32px; letter-spacing: -0.6px; }
+.card, .dl-card, .price-card {
+  border-color: #e2e8f0;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover, .dl-card:hover, .price-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(2, 44, 34, 0.08);
+}
+
+@media (max-width: 1080px) {
+  .nav-wrap { flex-wrap: wrap; }
+  .nav-links {
+    order: 3; width: 100%; margin: 0; padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14); gap: 14px;
+  }
+  .nav-cta { order: 2; width: auto; }
+  .trust-grid { grid-template-columns: repeat(2, 1fr); }
+  .trust-item { border-right: none; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; }
+}
