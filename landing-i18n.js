@@ -426,6 +426,16 @@ window.switchLandingLang = function (lang) {
         if (entry && entry[code]) tn.nodeValue = entry[code] + ' ';
       });
 
+            // Direct translation for Trust Strip (.trust-item) & uppercase pills
+      document.querySelectorAll('.trust-item strong, .trust-item span, .gal-subhead span').forEach(function (el) {
+        var raw = el.textContent.replace(/\s+/g, ' ').trim();
+        if (!el.dataset.lpDirectEn) el.dataset.lpDirectEn = raw;
+        var orig = el.dataset.lpDirectEn;
+        if (code === 'en') { el.textContent = orig; return; }
+        var entry = findDictEntry(orig);
+        if (entry && entry[code]) el.textContent = entry[code];
+      });
+
       document.querySelectorAll('header *, section *, footer *, a.wa-float').forEach(function (el) {
         if (skip[el.tagName]) return;
         if (el.closest('svg')) return;
