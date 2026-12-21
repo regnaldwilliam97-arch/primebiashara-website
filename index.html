@@ -146,21 +146,8 @@
       </div>
 
       <!-- INTERACTIVE WORKSPACE PREVIEW -->
-      <div class="showcase-window">
-        <div class="showcase-bar">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <span>PrimeBiashara™ Enterprise ERP — Live Workspace</span>
-          <span style="background:#d97706; color:#022c22; padding:2px 7px; border-radius:4px; font-size:10px;">ONLINE &amp; OFFLINE</span>
-        </div>
-        <div class="showcase-tabs">
-          <button type="button" class="showcase-tab active" onclick="setShot('images/shop-counter.png', this)">Shop Counter</button>
-          <button type="button" class="showcase-tab" onclick="setShot('images/financial-overview.png', this)">Financial Overview</button>
-          <button type="button" class="showcase-tab" onclick="setShot('images/quick-pos.png', this)">Quick POS</button>
-          <button type="button" class="showcase-tab" onclick="setShot('images/recent-activity.png', this)">Recent Activity</button>
-        </div>
-        <div class="showcase-img-wrap">
-          <img id="heroShot" src="images/shop-counter.png" alt="PrimeBiashara Enterprise ERP Desktop Dashboard">
-        </div>
+      <div class="hero-shot-clean">
+        <img src="images/shop-counter.png" alt="PrimeBiashara Enterprise ERP — Shop Counter & Daily Operations" onclick="openShot(this.src, this.alt)">
       </div>
     </div>
   </section>
@@ -174,6 +161,86 @@
       <div class="trust-item"><strong>3 Platforms</strong><span>Windows · Android · Web</span></div>
     </div>
   </div>
+  <!-- INSIDE PRIMEBIASHARA: 8-SCREENSHOT EXPLAINED GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Real Software Preview</span>
+        <h2>Inside PrimeBiashara™ Enterprise ERP</h2>
+        <p>Explore the actual Windows Desktop and Android Mobile interfaces. Click any screenshot to inspect it full-screen.</p>
+      </div>
+
+      <h3 class="gal-subhead">Windows Desktop Terminal <span>4 Live Screens</span></h3>
+      <div class="desktop-grid">
+        <div class="shot-card" onclick="openShot('images/shop-counter.png', 'Shop Counter (Retail Edition) — Daily sales, cash position, and 1-click counter workflow')">
+          <div class="shot-frame-wide"><img src="images/shop-counter.png" alt="Shop Counter Retail Edition" loading="lazy"></div>
+          <div class="shot-cap">
+            <h3>1. Shop Counter (Retail Edition)</h3>
+            <p>Built for speed at the counter. Track live Cash &amp; Mobile balances, Total Sales, Customer Credit (A/R), Low Stock Alerts, and switch to Accountant View in one click.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openShot('images/financial-overview.png', 'Accountant View & Profit Flow — Double-entry P&L, BOT FX rates, and period locks')">
+          <div class="shot-frame-wide"><img src="images/financial-overview.png" alt="Financial Overview and Profit Margin Flow" loading="lazy"></div>
+          <div class="shot-cap">
+            <h3>2. Financial Overview &amp; Profit Flow</h3>
+            <p>Visualizes Sales vs. Cost of Goods Sold (COGS) into live Net Profit, complete with Period Lock controls, live Bank of Tanzania (BOT) FX rates, and direct Action Centre shortcuts.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openShot('images/multilang-zh.png', 'True 6-Language ERP — Complete native Chinese, Swahili, English, French, Spanish & Arabic UI')">
+          <div class="shot-frame-wide"><img src="images/multilang-zh.png" alt="PrimeBiashara Chinese Multi-Language ERP" loading="lazy"></div>
+          <div class="shot-cap">
+            <h3>3. True 6-Language Engine (Chinese Shown)</h3>
+            <p>Every menu, KPI card, and financial chart translates natively across English, Swahili, French, Spanish, Arabic, and Chinese—ideal for international teams and suppliers.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openShot('images/recent-activity.png', 'Recent Activity & Audit Trail — Multi-branch transaction log with bank and cash tracking')">
+          <div class="shot-frame-wide"><img src="images/recent-activity.png" alt="Recent Activity and Audit Log" loading="lazy"></div>
+          <div class="shot-cap">
+            <h3>4. Recent Activity &amp; Audit Trail</h3>
+            <p>Monitor every sale, purchase, and bank settlement (CRDB TZS/USD, Cash, Mobile Money) in real time with status badges, upcoming supplier bills, and Quick Workflow shortcuts.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="gal-subhead">Android Mobile &amp; Handheld POS <span>4 Live Screens</span></h3>
+      <div class="mobile-grid">
+        <div class="shot-card" onclick="openShot('images/mobile-modules.png', 'Full Mobile ERP Suite — Banking, Payroll, A/R, A/P, and Cash Flow Hub in Swahili')">
+          <div class="shot-frame-phone"><img src="images/mobile-modules.png" alt="Android Mobile ERP Modules in Swahili" loading="lazy"></div>
+          <div class="shot-cap">
+            <h3>5. Full Mobile ERP Menu</h3>
+            <p>More than a POS—access Banking, Inventory, Payroll (Mishahara), Receivables (A/R), Payables (A/P), and Cash Flow directly from your Android phone.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openShot('images/mobile-carton.png', 'Carton-to-Piece Stock & Auto-Profit — Automatic unit cost, profit margin, expiry & barcode')">
+          <div class="shot-frame-phone"><img src="images/mobile-carton.png" alt="Carton to Piece Stock Setup in Swahili" loading="lazy"></div>
+          <div class="shot-cap">
+            <h3>6. Carton-to-Piece &amp; Auto-Profit</h3>
+            <p>Buy by the carton (Katoni) and sell by the piece. PrimeBiashara auto-calculates exact unit cost, profit per item, expiry dates, and scans barcodes via phone camera.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openShot('images/mobile-pos.png', 'Swahili Mobile POS Checkout — Cash, Mobile Money, Bank, Split Payments & Credit sales')">
+          <div class="shot-frame-phone"><img src="images/mobile-pos.png" alt="Swahili Mobile POS Cart Checkout" loading="lazy"></div>
+          <div class="shot-cap">
+            <h3>7. Fast Mobile POS Checkout</h3>
+            <p>Scan products into the cart (Kikapu cha Mauzo) and accept Cash, Mobile Money, Card/Bank, Split Payments (Malipo Mseto), or Customer Credit with SMS/WhatsApp receipts.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openShot('images/mobile-offline.png', '100% Offline Mode — Keep selling and viewing P&L even when internet disconnects')">
+          <div class="shot-frame-phone"><img src="images/mobile-offline.png" alt="PrimeBiashara Offline Mode in Swahili" loading="lazy"></div>
+          <div class="shot-cap">
+            <h3>8. True Offline Mode</h3>
+            <p>When internet drops (Hali ya Nje ya Mtandao), keep recording sales, checking Profit &amp; Loss, and reviewing recent transactions—everything auto-syncs once back online.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 <!-- CORE FEATURES -->
   <section id="features" class="sec-alt">
     <div class="container">
@@ -747,6 +814,20 @@
       if (img) img.src = src;
       document.querySelectorAll('.showcase-tab').forEach(function (b) { b.classList.remove('active'); });
       if (btn) btn.classList.add('active');
+    }
+  </script>
+  <div id="pbLightbox" onclick="closeShot()">
+    <img id="pbLbImg" src="" alt="">
+    <span id="pbLbCap"></span>
+  </div>
+  <script>
+    function openShot(src, cap) {
+      document.getElementById('pbLbImg').src = src;
+      document.getElementById('pbLbCap').textContent = cap || '';
+      document.getElementById('pbLightbox').classList.add('open');
+    }
+    function closeShot() {
+      document.getElementById('pbLightbox').classList.remove('open');
     }
   </script>
 </body>
