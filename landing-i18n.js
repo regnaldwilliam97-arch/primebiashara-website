@@ -355,6 +355,24 @@ window.LP_DICT = {
     window.LP_DICT['EN · SW · FR · ES · AR · ZH'] = { sw: 'EN · SW · FR · ES · AR · ZH', fr: 'EN · SW · FR · ES · AR · ZH', es: 'EN · SW · FR · ES · AR · ZH', ar: '6 لغات عالمية ومحلية', zh: '英 · 斯 · 法 · 西 · 阿 · 中' };
     window.LP_DICT['1 Branch • Up to 2 Staff Logins'] = { sw: 'Tawi 1 • Hadi Wafanyakazi 2', fr: '1 Agence • Jusqu’à 2 Utilisateurs', es: '1 Sucursal • Hasta 2 Usuarios', ar: 'فرع واحد • حتى مستخدمين اثنين', zh: '1 家门店 • 最多 2 个员工账号' };
     window.LP_DICT['Up to 3 Branches • Up to 5 Staff Logins'] = { sw: 'Hadi Matawi 3 • Hadi Wafanyakazi 5', fr: 'Jusqu’à 3 Agences • Jusqu’à 5 Utilisateurs', es: 'Hasta 3 Sucursales • Hasta 5 Usuarios', ar: 'حتى 3 فروع • حتى 5 مستخدمين', zh: '最多 3 家门店 • 最多 5 个员工账号' };
+
+    var LP_DICT_TRUST_HERO = {
+      '6 Editions': { sw: 'Matoleo 6', fr: '6 Éditions', es: '6 Ediciones', ar: '6 إصدارات', zh: '6 大行业版' },
+      'Tailored Industry Workflows': { sw: 'Mifumo Maalum ya Kila Sekta', fr: 'Flux Sectoriels Sur Mesure', es: 'Flujos Sectoriales a Medida', ar: 'مسارات عمل مخصصة لكل قطاع', zh: '定制化行业工作流' },
+      '6 Languages': { sw: 'Lugha 6', fr: '6 Langues', es: '6 Idiomas', ar: '6 لغات', zh: '6 种语言' },
+      '100% Offline': { sw: '100% Bila Intaneti', fr: '100% Hors Ligne', es: '100% Sin Conexión', ar: '100% بدون إنترنت', zh: '100% 离线运行' },
+      'Auto-Sync Queue Engine': { sw: 'Usawazishaji Kiotomatiki', fr: 'Moteur de Synchro Auto', es: 'Motor de Sincronización Auto', ar: 'محرك مزامنة تلقائي', zh: '自动同步队列引擎' },
+      '3 Platforms': { sw: 'Majukwaa 3', fr: '3 Plateformes', es: '3 Plataformas', ar: '3 منصات', zh: '3 大平台' },
+      'Windows · Android · Web': { sw: 'Windows · Android · Mtandaoni', fr: 'Windows · Android · Web', es: 'Windows · Android · Web', ar: 'ويندوز · أندرويد · ويب', zh: 'Windows · Android · 网页端' },
+      'PrimeBiashara Enterprise ERP — Shop Counter & Daily Operations': {
+        sw: 'PrimeBiashara Enterprise ERP — Kaunta ya Duka & Uendeshaji wa Kila Siku',
+        fr: 'PrimeBiashara Enterprise ERP — Comptoir Boutique & Opérations Quotidiennes',
+        es: 'PrimeBiashara Enterprise ERP — Mostrador de Tienda y Operaciones Diarias',
+        ar: 'PrimeBiashara Enterprise ERP — كاونتر المتجر والعمليات اليومية',
+        zh: 'PrimeBiashara 企业级 ERP — 门店收银台与日常运营中心'
+      }
+    };
+    for (var kth in LP_DICT_TRUST_HERO) { window.LP_DICT[kth] = LP_DICT_TRUST_HERO[kth]; }
 window.switchLandingLang = function (lang) {
       var code = (window.LP_DICT && window.LP_DICT['Features'] && window.LP_DICT['Features'][lang]) ? lang : 'en';
       try { localStorage.setItem('pb_lang', code); } catch (e) {}
