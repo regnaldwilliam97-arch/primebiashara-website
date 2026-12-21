@@ -436,6 +436,12 @@ window.switchLandingLang = function (lang) {
         if (entry && entry[code]) el.textContent = entry[code];
       });
 
+            // wa-float-direct
+      document.querySelectorAll('a.wa-float').forEach(function (el) {
+        if (!el.dataset.lpWaEn) el.dataset.lpWaEn = el.textContent.trim();
+        var map = { en: 'WhatsApp Support', sw: 'Msaada wa WhatsApp', fr: 'Support WhatsApp', es: 'Soporte por WhatsApp', ar: 'دعم واتساب', zh: 'WhatsApp 客服支持' };
+        el.textContent = map[code] || el.dataset.lpWaEn;
+      });
       document.querySelectorAll('header *, section *, footer *, a.wa-float').forEach(function (el) {
         if (skip[el.tagName]) return;
         if (el.closest('svg')) return;
