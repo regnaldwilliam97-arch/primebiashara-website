@@ -73,7 +73,7 @@
     ]
   }
   </script>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=3">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -172,7 +172,7 @@
 
       <h3 class="gal-subhead">Windows Desktop Terminal <span>4 Live Screens</span></h3>
       <div class="desktop-grid">
-        <div class="shot-card" onclick="openShot('images/shop-counter.png', 'Shop Counter (Retail Edition) — Daily sales, cash position, and 1-click counter workflow')">
+        <div class="shot-card" onclick="openShot('images/shop-counter.png', '', this)">
           <div class="shot-frame-wide"><img src="images/shop-counter.png" alt="Shop Counter Retail Edition" loading="lazy"></div>
           <div class="shot-cap">
             <h3>1. Shop Counter (Retail Edition)</h3>
@@ -180,7 +180,7 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openShot('images/financial-overview.png', 'Accountant View & Profit Flow — Double-entry P&L, BOT FX rates, and period locks')">
+        <div class="shot-card" onclick="openShot('images/financial-overview.png', '', this)">
           <div class="shot-frame-wide"><img src="images/financial-overview.png" alt="Financial Overview and Profit Margin Flow" loading="lazy"></div>
           <div class="shot-cap">
             <h3>2. Financial Overview &amp; Profit Flow</h3>
@@ -188,7 +188,7 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openShot('images/multilang-zh.png', 'True 6-Language ERP — Complete native Chinese, Swahili, English, French, Spanish & Arabic UI')">
+        <div class="shot-card" onclick="openShot('images/multilang-zh.png', '', this)">
           <div class="shot-frame-wide"><img src="images/multilang-zh.png" alt="PrimeBiashara Chinese Multi-Language ERP" loading="lazy"></div>
           <div class="shot-cap">
             <h3>3. True 6-Language Engine (Chinese Shown)</h3>
@@ -196,7 +196,7 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openShot('images/recent-activity.png', 'Recent Activity & Audit Trail — Multi-branch transaction log with bank and cash tracking')">
+        <div class="shot-card" onclick="openShot('images/recent-activity.png', '', this)">
           <div class="shot-frame-wide"><img src="images/recent-activity.png" alt="Recent Activity and Audit Log" loading="lazy"></div>
           <div class="shot-cap">
             <h3>4. Recent Activity &amp; Audit Trail</h3>
@@ -207,7 +207,7 @@
 
       <h3 class="gal-subhead">Android Mobile &amp; Handheld POS <span>4 Live Screens</span></h3>
       <div class="mobile-grid">
-        <div class="shot-card" onclick="openShot('images/mobile-modules.png', 'Full Mobile ERP Suite — Banking, Payroll, A/R, A/P, and Cash Flow Hub in Swahili')">
+        <div class="shot-card" onclick="openShot('images/mobile-modules.png', '', this)">
           <div class="shot-frame-phone"><img src="images/mobile-modules.png" alt="Android Mobile ERP Modules in Swahili" loading="lazy"></div>
           <div class="shot-cap">
             <h3>5. Full Mobile ERP Menu</h3>
@@ -215,7 +215,7 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openShot('images/mobile-carton.png', 'Carton-to-Piece Stock & Auto-Profit — Automatic unit cost, profit margin, expiry & barcode')">
+        <div class="shot-card" onclick="openShot('images/mobile-carton.png', '', this)">
           <div class="shot-frame-phone"><img src="images/mobile-carton.png" alt="Carton to Piece Stock Setup in Swahili" loading="lazy"></div>
           <div class="shot-cap">
             <h3>6. Carton-to-Piece &amp; Auto-Profit</h3>
@@ -223,7 +223,7 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openShot('images/mobile-pos.png', 'Swahili Mobile POS Checkout — Cash, Mobile Money, Bank, Split Payments & Credit sales')">
+        <div class="shot-card" onclick="openShot('images/mobile-pos.png', '', this)">
           <div class="shot-frame-phone"><img src="images/mobile-pos.png" alt="Swahili Mobile POS Cart Checkout" loading="lazy"></div>
           <div class="shot-cap">
             <h3>7. Fast Mobile POS Checkout</h3>
@@ -231,7 +231,7 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openShot('images/mobile-offline.png', '100% Offline Mode — Keep selling and viewing P&L even when internet disconnects')">
+        <div class="shot-card" onclick="openShot('images/mobile-offline.png', '', this)">
           <div class="shot-frame-phone"><img src="images/mobile-offline.png" alt="PrimeBiashara Offline Mode in Swahili" loading="lazy"></div>
           <div class="shot-cap">
             <h3>8. True Offline Mode</h3>
@@ -806,7 +806,7 @@
       return false;
     }
   </script>
-    <script src="landing-i18n.js"></script>
+    <script src="landing-i18n.js?v=3"></script>
   <a href="#contact" class="wa-float" data-wa-link="1" target="_blank" rel="noopener noreferrer" onclick="return openDirectWhatsApp('255689073149', 'Hello PrimeBiashara Support, I need assistance.');">WhatsApp Support</a>
   <script>
     function setShot(src, btn) {
@@ -820,10 +820,16 @@
     <img id="pbLbImg" src="" alt="">
     <span id="pbLbCap"></span>
   </div>
-  <script>
-    function openShot(src, cap) {
+    <script>
+    function openShot(src, fallbackCap, cardEl) {
+      var cap = fallbackCap || '';
+      if (cardEl) {
+        var h = cardEl.querySelector('h3');
+        var p = cardEl.querySelector('p');
+        if (h && p) cap = h.textContent.trim() + ' — ' + p.textContent.trim();
+      }
       document.getElementById('pbLbImg').src = src;
-      document.getElementById('pbLbCap').textContent = cap || '';
+      document.getElementById('pbLbCap').textContent = cap;
       document.getElementById('pbLightbox').classList.add('open');
     }
     function closeShot() {

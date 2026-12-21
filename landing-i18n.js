@@ -352,6 +352,9 @@ window.LP_DICT = {
       'No. PrimeBiashara™ Enterprise ERP is an independent accounting, POS, payroll, and inventory software platform engineered by KILI PRIMEBIASHARA TECHNOLOGIES and is not affiliated with any commercial bank.': { sw: 'Hapana. PrimeBiashara™ Enterprise ERP ni mfumo huru wa uhasibu, POS, mishahara, na stoo uliotengenezwa na KILI PRIMEBIASHARA TECHNOLOGIES na hauhusiani na benki yoyote ya biashara.', fr: 'Non. PrimeBiashara™ Enterprise ERP est une plateforme logicielle indépendante de comptabilité, POS, paie et stocks conçue par KILI PRIMEBIASHARA TECHNOLOGIES et n’est affiliée à aucune banque.', es: 'No. PrimeBiashara™ Enterprise ERP es una plataforma independiente de contabilidad, POS, nómina e inventario desarrollada por KILI PRIMEBIASHARA TECHNOLOGIES y no está afiliada a ningún banco.', ar: 'لا. نظام PrimeBiashara™ Enterprise ERP هو منصة برمجية مستقلة للمحاسبة ونقاط البيع والرواتب والمخزون من تطوير KILI PRIMEBIASHARA TECHNOLOGIES ولا يرتبط بأي بنك تجاري.', zh: '没有关系。PrimeBiashara™ 企业级 ERP 是由 KILI PRIMEBIASHARA TECHNOLOGIES 独立研发的财务、收银、薪资与库存管理软件平台，与任何商业银行均无关联。' }
     };
     for (var kgn in LP_DICT_GALLERY_NEW) { window.LP_DICT[kgn] = LP_DICT_GALLERY_NEW[kgn]; }
+    window.LP_DICT['EN · SW · FR · ES · AR · ZH'] = { sw: 'EN · SW · FR · ES · AR · ZH', fr: 'EN · SW · FR · ES · AR · ZH', es: 'EN · SW · FR · ES · AR · ZH', ar: '6 لغات عالمية ومحلية', zh: '英 · 斯 · 法 · 西 · 阿 · 中' };
+    window.LP_DICT['1 Branch • Up to 2 Staff Logins'] = { sw: 'Tawi 1 • Hadi Wafanyakazi 2', fr: '1 Agence • Jusqu’à 2 Utilisateurs', es: '1 Sucursal • Hasta 2 Usuarios', ar: 'فرع واحد • حتى مستخدمين اثنين', zh: '1 家门店 • 最多 2 个员工账号' };
+    window.LP_DICT['Up to 3 Branches • Up to 5 Staff Logins'] = { sw: 'Hadi Matawi 3 • Hadi Wafanyakazi 5', fr: 'Jusqu’à 3 Agences • Jusqu’à 5 Utilisateurs', es: 'Hasta 3 Sucursales • Hasta 5 Usuarios', ar: 'حتى 3 فروع • حتى 5 مستخدمين', zh: '最多 3 家门店 • 最多 5 个员工账号' };
 window.switchLandingLang = function (lang) {
       var code = (window.LP_DICT && window.LP_DICT['Features'] && window.LP_DICT['Features'][lang]) ? lang : 'en';
       try { localStorage.setItem('pb_lang', code); } catch (e) {}
@@ -392,6 +395,18 @@ window.switchLandingLang = function (lang) {
       window.LP_DICT['Direct Phone Call'] = { sw: 'Piga Simu Moja kwa Moja', fr: 'Appel Téléphonique Direct', es: 'Llamada Telefónica Directa', ar: 'اتصال هاتفي مباشر', zh: '直接电话咨询' };
       window.LP_DICT['WhatsApp Support'] = { sw: 'Msaada wa WhatsApp', fr: 'Support WhatsApp', es: 'Soporte por WhatsApp', ar: 'دعم واتساب', zh: 'WhatsApp 客服支持' };
       window.LP_DICT['Official Email'] = { sw: 'Barua Pepe Rasmi', fr: 'E-mail Officiel', es: 'Correo Oficial', ar: 'البريد الإلكتروني الرسمي', zh: '官方邮箱' };
+
+            // Also translate direct text nodes inside headings with child badges (e.g. gal-subhead)
+      document.querySelectorAll('h3.gal-subhead').forEach(function (h3) {
+        var tn = h3.firstChild;
+        if (!tn || tn.nodeType !== 3) return;
+        var rawTxt = tn.nodeValue.trim();
+        if (!rawTxt) return;
+        if (!h3.dataset.lpHeadEn) h3.dataset.lpHeadEn = rawTxt;
+        if (code === 'en') { tn.nodeValue = h3.dataset.lpHeadEn + ' '; return; }
+        var entry = findDictEntry(h3.dataset.lpHeadEn);
+        if (entry && entry[code]) tn.nodeValue = entry[code] + ' ';
+      });
 
       document.querySelectorAll('header *, section *, footer *, a.wa-float').forEach(function (el) {
         if (skip[el.tagName]) return;
