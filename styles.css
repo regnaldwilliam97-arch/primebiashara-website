@@ -367,3 +367,358 @@ section { padding: 84px 0; }
 
 @media (max-width: 1024px) { .mobile-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 768px)  { .desktop-grid, .mobile-grid { grid-template-columns: 1fr; } }
+
+
+/* === PRIMEBIASHARA PRO ENTERPRISE UPGRADE === */
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { background: #ffffff; color: #0f172a; letter-spacing: -0.01em; }
+
+/* 1. Crisp White Sticky Navbar */
+header {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05) !important;
+}
+header .brand-name, header .logo-text, header strong, header h1, header span {
+  color: #022c22 !important;
+}
+header .brand-sub, header small { color: #475569 !important; }
+header nav a, header .nav-links a { color: #334155 !important; font-weight: 600 !important; }
+header nav a:hover, header .nav-links a:hover { color: #047857 !important; }
+header select, #lpLangSelect {
+  background: #f8fafc !important; color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important; font-weight: 700 !important;
+}
+header .nav-cta a:first-of-type {
+  background: #ffffff !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important;
+}
+header .nav-cta a:first-of-type:hover {
+  background: #f8fafc !important; border-color: #047857 !important; color: #047857 !important;
+}
+header .nav-cta a:last-of-type {
+  background: #047857 !important; color: #ffffff !important; border: 1px solid #047857 !important;
+  box-shadow: 0 4px 12px rgba(4, 120, 87, 0.22) !important;
+}
+header .nav-cta a:last-of-type:hover { background: #065f46 !important; }
+
+/* 2. Signature Deep Emerald Executive Hero */
+section:first-of-type {
+  background:
+    radial-gradient(at 82% 18%, rgba(16, 185, 129, 0.22) 0px, transparent 52%),
+    radial-gradient(at 12% 85%, rgba(245, 158, 11, 0.14) 0px, transparent 48%),
+    linear-gradient(135deg, #022c22 0%, #064e3b 60%, #043927 100%) !important;
+  color: #ffffff !important;
+  padding-top: 68px !important;
+  padding-bottom: 76px !important;
+}
+section:first-of-type h1 {
+  color: #ffffff !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.12 !important;
+}
+section:first-of-type h1 span { color: #fbbf24 !important; }
+section:first-of-type p {
+  color: #d1fae5 !important;
+  font-size: 16.5px !important;
+  line-height: 1.65 !important;
+}
+section:first-of-type [class*="badge"],
+section:first-of-type [class*="tag"],
+section:first-of-type .pill {
+  background: rgba(251, 191, 36, 0.14) !important;
+  color: #fde68a !important;
+  border: 1px solid rgba(251, 191, 36, 0.42) !important;
+  font-weight: 700 !important;
+}
+section:first-of-type .btn-primary, section:first-of-type .btn-gold {
+  background: #f59e0b !important;
+  color: #022c22 !important;
+  border: 1px solid #f59e0b !important;
+  font-weight: 800 !important;
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.3) !important;
+}
+section:first-of-type .btn-primary:hover, section:first-of-type .btn-gold:hover {
+  background: #fbbf24 !important;
+}
+section:first-of-type a:not(.btn-primary):not(.btn-gold) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  font-weight: 700 !important;
+}
+section:first-of-type a:not(.btn-primary):not(.btn-gold):hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: #fde68a !important;
+}
+section:first-of-type .hero-checks span,
+section:first-of-type .hero-meta span,
+section:first-of-type .hero-points span,
+section:first-of-type .hero-left > div:last-child span {
+  color: #fde68a !important;
+  font-weight: 600 !important;
+}
+
+/* Crisp Executive Desktop Frame */
+.hero-shot-clean {
+  border-radius: 14px !important;
+  border: 1px solid rgba(251, 191, 36, 0.45) !important;
+  background: #0f172a !important;
+  box-shadow: 0 32px 70px -15px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255,255,255,0.08) !important;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hero-shot-clean:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 40px 80px -15px rgba(0, 0, 0, 0.75) !important;
+}
+.pb-win-bar {
+  height: 30px; background: #1e293b;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px; user-select: none;
+}
+.pb-win-dots { display: flex; gap: 6px; align-items: center; }
+.pb-win-dots i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.pb-win-dots i:nth-child(1) { background: #ef4444; }
+.pb-win-dots i:nth-child(2) { background: #f59e0b; }
+.pb-win-dots i:nth-child(3) { background: #10b981; }
+.pb-win-url {
+  font-size: 11px; font-weight: 600; color: #cbd5e1;
+  background: rgba(255,255,255,0.07); padding: 2px 12px; border-radius: 999px;
+}
+
+/* 3. Clean 4-Pillar Capability Strip */
+.trust-item {
+  display: flex !important; flex-direction: row !important;
+  align-items: center !important; justify-content: flex-start !important;
+  text-align: left !important; gap: 14px !important;
+  padding: 14px 16px !important; background: #ffffff;
+  border: 1px solid #e2e8f0; border-radius: 12px;
+}
+.pb-pillar-ico {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.pb-pillar-txt { display: flex; flex-direction: column; gap: 2px; }
+.trust-item strong { font-size: 14.5px !important; font-weight: 800 !important; color: #022c22 !important; }
+.trust-item span { font-size: 12px !important; font-weight: 600 !important; color: #475569 !important; text-transform: none !important; }
+
+/* 4. Hardware-Framed 8-Screenshot Tour */
+#gallery { background: #f8fafc; padding: 84px 0 !important; }
+.shot-card {
+  border: 1px solid #e2e8f0 !important; border-radius: 14px !important;
+  box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.06) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+}
+.shot-card:hover {
+  transform: translateY(-5px) !important; border-color: #047857 !important;
+  box-shadow: 0 20px 40px -10px rgba(2, 44, 34, 0.12) !important;
+}
+.shot-frame-wide { background: #0f172a !important; padding: 0 !important; }
+.shot-frame-phone {
+  background: #0f172a !important; padding: 16px 16px 0 !important; position: relative;
+}
+.shot-frame-phone::before {
+  content: ""; position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+  width: 40px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.22);
+}
+.shot-frame-phone img {
+  border: 2px solid rgba(255,255,255,0.12); border-bottom: none; border-radius: 12px 12px 0 0 !important;
+}
+
+/* 5. Single-Row Short Industry Tabs */
+#industries { background: #ffffff; padding: 84px 0 !important; }
+.pb-ind-toolbar {
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: center;
+  gap: 6px; margin: 0 auto 30px; max-width: 1120px; padding: 6px;
+  background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px;
+  overflow-x: auto;
+}
+.pb-ind-tab {
+  appearance: none; border: 1px solid transparent; background: transparent;
+  color: #334155; font-family: inherit; font-size: 13px; font-weight: 700;
+  padding: 9px 14px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px; transition: all 0.16s ease;
+}
+.pb-ind-tab:hover { background: #ffffff; color: #022c22; }
+.pb-ind-tab.active {
+  background: #047857; color: #ffffff;
+  box-shadow: 0 4px 12px rgba(4, 120, 87, 0.24);
+}
+.pb-ind-viewall {
+  margin-left: 6px; background: #ffffff; border: 1px solid #cbd5e1; color: #022c22;
+}
+.pb-ind-viewall.active { background: #022c22; color: #ffffff; border-color: #022c22; }
+.pb-ind-hidden { display: none !important; }
+.pb-ind-animate { animation: pbFadeSlide 0.22s ease-out; }
+@keyframes pbFadeSlide {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .pb-ind-toolbar { justify-content: flex-start; }
+  .pb-win-url { display: none; }
+}
+/* LOCK STEADY IMAGE-LEFT LAYOUT IN SINGLE-TAB MODE (ZIGZAG ONLY IN VIEW ALL) */
+@media (min-width: 769px) {
+  .pb-single-tab-mode > *:not(.pb-ind-hidden) {
+    display: grid !important;
+    grid-template-columns: 40% 1fr !important;
+    align-items: stretch !important;
+  }
+  .pb-single-tab-mode > * > * {
+    order: 0 !important;
+    min-width: 0 !important;
+  }
+  .pb-single-tab-mode > * > *:first-child {
+    align-self: start !important;
+  }
+}
+/* === PB ONBOARDING, SECURITY & REVEAL === */
+#onboarding {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 84px 0;
+}
+.pb-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 36px;
+}
+.pb-step-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 26px 24px;
+  box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.05);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.pb-step-card:hover {
+  transform: translateY(-4px);
+  border-color: #a7f3d0;
+  box-shadow: 0 18px 34px -10px rgba(2, 44, 34, 0.11);
+}
+.pb-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #022c22;
+  color: #fde68a;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+.pb-step-card h3 {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #022c22;
+  margin: 0 0 8px;
+}
+.pb-step-card p {
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.pb-sec-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  background: #022c22;
+  border-radius: 14px;
+  padding: 20px 22px;
+  color: #ffffff;
+}
+.pb-sec-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pb-sec-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  color: #fbbf24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pb-sec-item strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+}
+.pb-sec-item span {
+  display: block;
+  font-size: 11.5px;
+  color: #a7f3d0;
+  margin-top: 2px;
+}
+
+/* Fix tight padding on the Official Email button in Contact section */
+#contact a[href^="mailto:"] {
+  font-size: 12.5px !important;
+  padding: 11px 16px !important;
+  letter-spacing: -0.01em;
+}
+
+/* Subtle, Fast Micro-Animations on Scroll */
+.pb-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1), transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.pb-reveal.pb-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+@media (max-width: 960px) {
+  .pb-steps-grid { grid-template-columns: 1fr; }
+  .pb-sec-strip { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .pb-sec-strip { grid-template-columns: 1fr; }
+}
+
+/* === PB PILLAR & MOBILE FRAME POLISH === */
+.trust-item {
+  align-items: flex-start !important;
+  height: 100%;
+}
+
+.shot-frame-phone {
+  padding: 0 !important;
+  background: #0f172a !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  overflow: hidden !important;
+}
+.shot-frame-phone::before {
+  display: none !important;
+}
+.shot-frame-phone img {
+  width: 100% !important;
+  height: auto !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  display: block !important;
+}

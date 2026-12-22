@@ -373,6 +373,42 @@ window.LP_DICT = {
       }
     };
     for (var kth in LP_DICT_TRUST_HERO) { window.LP_DICT[kth] = LP_DICT_TRUST_HERO[kth]; }
+
+    var LP_DICT_PRO_PILLARS = {
+      '✓ Swahili & Multi-Language UI': { sw: '✓ Kiswahili & Lugha za Kimataifa', fr: '✓ Interface Multilingue Native', es: '✓ Interfaz Multilingüe Nativa', ar: '✓ واجهة متعددة اللغات', zh: '✓ 斯瓦希里语及多语言界面' },
+      '2-Stage Factory BOM & Multi-Language UI': { sw: 'Uzalishaji Kiwandani Hatua 2 & Lugha za Kimataifa', fr: 'Nomenclature Usine 2 Étapes & Multilingue', es: 'BOM Fábrica 2 Etapas y Multilingüe', ar: 'تصنيع على مرحلتين وواجهة متعددة اللغات', zh: '两阶段工厂配方与多语言界面' },
+      '3. Native Multi-Language Engine (Chinese Shown)': { sw: '3. Mfumo wa Lugha za Kimataifa (Kichina Kimeonyeshwa)', fr: '3. Moteur Multilingue Natif (Chinois Affiché)', es: '3. Motor Multilingüe Nativo (Chino Mostrado)', ar: '3. محرك اللغات المتعددة الأصلي (الصينية معروضة)', zh: '3. 原生多语言引擎（图中为中文界面）' },
+      'Sector-Specific ERP': { sw: 'ERP Maalum kwa Kila Sekta', fr: 'ERP Sectoriel Sur Mesure', es: 'ERP Especializado por Sector', ar: 'نظام ERP مخصص لكل قطاع', zh: '行业定制化 ERP' },
+      'Retail, Factory, Fuel & Hospitality': { sw: 'Rejareja, Viwanda, Mafuta & Utalii', fr: 'Détail, Usine, Carburant & Hôtellerie', es: 'Retail, Fábrica, Combustible y Hotelería', ar: 'التجزئة والمصانع والوقود والضيافة', zh: '零售 · 制造 · 加油站 · 酒店旅游' },
+      'Global & Local UI': { sw: 'Kiswahili & Lugha za Kimataifa', fr: 'Interface Locale & Internationale', es: 'Interfaz Local e Internacional', ar: 'واجهة محلية وعالمية', zh: '本地与国际多语言' },
+      'Swahili, English, Chinese, Arabic & More': { sw: 'Kiswahili, Kiingereza, Kichina, Kiarabu n.k.', fr: 'Swahili, Anglais, Chinois, Arabe, Français', es: 'Suajili, Inglés, Chino, Árabe y Español', ar: 'السواحيلية والإنجليزية والصينية والعربية', zh: '斯瓦希里语 · 英语 · 中文 · 阿拉伯语等' },
+      'Offline-First Engine': { sw: 'Inafanya Kazi Bila Intaneti', fr: 'Moteur Hors Ligne Natif', es: 'Motor Sin Conexión Nativo', ar: 'يعمل بالكامل بدون إنترنت', zh: '全功能离线引擎' },
+      'Zero Downtime • Automatic Cloud Sync': { sw: 'Haikwami • Inasawazisha Mtandao Ukirudi', fr: 'Zéro Coupure • Synchro Cloud Auto', es: 'Cero Interrupciones • Sincronización Auto', ar: 'بدون توقف • مزامنة سحابية تلقائية', zh: '断网不停业 · 联网自动云同步' },
+      'Unified Cross-Platform': { sw: 'Kompyuta, Simu & Mtandaoni', fr: 'Multi-Plateforme Unifié', es: 'Multiplataforma Unificada', ar: 'منصة موحدة لكافة الأجهزة', zh: '全平台统一协同' },
+      'Windows Desktop, Android POS & Web': { sw: 'Windows Desktop, POS ya Android & Web', fr: 'Bureau Windows, POS Android & Web', es: 'Escritorio Windows, POS Android y Web', ar: 'ويندوز وسطح المكتب وأندرويد والويب', zh: 'Windows 桌面端 · Android 收银 · 网页端' }
+    };
+    for (var kpp in LP_DICT_PRO_PILLARS) { window.LP_DICT[kpp] = LP_DICT_PRO_PILLARS[kpp]; }
+
+    var LP_DICT_ONBOARD_SEC = {
+      'Fast Deployment': { sw: 'Ufungaji wa Haraka', fr: 'Déploiement Rapide', es: 'Implementación Rápida', ar: 'إعداد سريع', zh: '快速上线部署' },
+      'Go Live in Minutes, Not Weeks': { sw: 'Anza Kazi Ndani ya Dakika, Sio Wiki', fr: 'Opérationnel en Quelques Minutes', es: 'En Marcha en Minutos, No Semanas', ar: 'ابدأ العمل في دقائق وليس أسابيع', zh: '几分钟即可上线，无需数周等待' },
+      'No complex server setup or IT consultants required. Install, configure your sector, and start recording sales immediately.': { sw: 'Hakuna haja ya seva ngumu au wataalamu wa IT. Pakua, chagua sekta yako, na anza kurekodi mauzo mara moja.', fr: 'Aucun serveur complexe ni consultant IT requis. Installez, choisissez votre secteur et commencez à vendre.', es: 'Sin servidores complejos ni consultores de TI. Instale, elija su sector y comience a vender al instante.', ar: 'لا حاجة لخوادم معقدة أو مستشارين تقنيين. ثبّت البرنامج واختر قطاعك وابدأ البيع فورًا.', zh: '无需复杂服务器或 IT 顾问。安装、选择行业版本，立即开始收银与记账。' },
+      'Install on Windows or Android': { sw: 'Weka Kwenye Windows au Android', fr: 'Installez sur Windows ou Android', es: 'Instale en Windows o Android', ar: 'ثبّت على ويندوز أو أندرويد', zh: '安装 Windows 或 Android 端' },
+      'Download the lightweight desktop terminal or Android POS app—or sign in directly from any web browser.': { sw: 'Pakua programu nyepesi ya kompyuta au POS ya simu ya Android—au ingia moja kwa moja kupitia kivinjari.', fr: 'Téléchargez le terminal bureau ou l’application POS Android—ou connectez-vous depuis tout navigateur.', es: 'Descargue el terminal de escritorio o la app POS Android—o ingrese directamente desde cualquier navegador.', ar: 'قم بتنزيل تطبيق سطح المكتب أو تطبيق نقاط البيع أندرويد—أو سجّل الدخول من أي متصفح.', zh: '下载轻量级桌面终端或 Android POS 应用，或直接通过浏览器登录云端。' },
+      'Pick Your Sector & Import Stock': { sw: 'Chagua Sekta & Ingiza Stoo', fr: 'Choisissez Votre Secteur & Stock', es: 'Elija Su Sector e Importe Stock', ar: 'اختر قطاعك واستورد المخزون', zh: '选择行业并导入库存' },
+      'Select your industry edition to auto-load your Chart of Accounts, then import existing items from Excel or scan barcodes.': { sw: 'Chagua toleo la sekta yako kupata mpangilio wa hesabu, kisha ingiza bidhaa kutoka Excel au skani barcode.', fr: 'Sélectionnez votre édition sectorielle pour charger le plan comptable, puis importez vos articles depuis Excel.', es: 'Seleccione su edición sectorial para cargar el plan contable e importe sus productos desde Excel o código de barras.', ar: 'اختر إصدار قطاعك لتحميل دليل الحسابات تلقائيًا، ثم استورد منتجاتك من إكسل أو عبر الباركود.', zh: '选择对应行业版本自动加载会计科目表，随后通过 Excel 导入商品或直接扫码建档。' },
+      'Sell Offline & Track Live P&L': { sw: 'Uza Bila Intaneti & Fuatilia Faida', fr: 'Vendez Hors Ligne & Suivez le Résultat', es: 'Venda Sin Conexión y Vea Utilidades', ar: 'بِع بدون إنترنت وتابع الأرباح لحظيًا', zh: '离线收银并实时查看损益' },
+      'Record daily sales, payroll, and expenses even if internet drops—every branch syncs automatically into live financial reports.': { sw: 'Rekodi mauzo, mishahara, na matumizi hata mtandao ukikatika—matawi yote yanasawazishwa kwenye ripoti za fedha.', fr: 'Enregistrez ventes, paie et dépenses même sans internet—chaque agence se synchronise dans vos rapports financiers.', es: 'Registre ventas, nómina y gastos incluso sin internet—cada sucursal se sincroniza en sus reportes financieros.', ar: 'سجّل المبيعات والرواتب والمصروفات حتى عند انقطاع الإنترنت—تتزامن كل الفروع تلقائيًا في التقارير.', zh: '即使断网也能正常记录销售、薪资与支出——所有门店数据自动汇总至实时财务报表。' },
+      'Encrypted Backups': { sw: 'Hifadhi Zilizolindwa', fr: 'Sauvegardes Chiffrées', es: 'Copias Cifradas', ar: 'نسخ احتياطي مشفر', zh: '加密数据备份' },
+      'Local + Cloud Auto-Sync': { sw: 'Kwenye Kifaa + Wingu', fr: 'Local + Synchro Cloud', es: 'Local + Nube Auto', ar: 'محلي + مزامنة سحابية', zh: '本地 + 云端自动同步' },
+      'Role Permissions': { sw: 'Ruhusa za Wafanyakazi', fr: 'Rôles & Permissions', es: 'Permisos por Rol', ar: 'صلاحيات المستخدمين', zh: '角色权限管控' },
+      'Cashier, Manager & Accountant': { sw: 'Keshia, Meneja & Mhasibu', fr: 'Caissier, Gérant & Comptable', es: 'Cajero, Gerente y Contador', ar: 'كاشير ومدير ومحاسب', zh: '收银员 · 店长 · 会计' },
+      'Immutable Audit Trail': { sw: 'Kumbukumbu za Ukaguzi', fr: 'Piste d’Audit Fiable', es: 'Auditoría Inmutable', ar: 'سجل تدقيق غير قابل للتعديل', zh: '不可篡改审计日志' },
+      'Every Edit & Void Logged': { sw: 'Kila Mabadiliko Hurekodiwa', fr: 'Chaque Action Enregistrée', es: 'Cada Cambio Registrado', ar: 'تسجيل كل تعديل وإلغاء', zh: '每笔修改与作废全程留痕' },
+      '100% Data Ownership': { sw: 'Umiliki Kamili wa Data', fr: 'Propriété Totale', es: '100% Propiedad de Datos', ar: 'ملكية كاملة للبيانات', zh: '100% 数据所有权' },
+      'Export to Excel & PDF Anytime': { sw: 'Pakua Excel & PDF Wakati Wowote', fr: 'Export Excel & PDF Libre', es: 'Exporte a Excel y PDF', ar: 'تصدير إكسل وPDF بأي وقت', zh: '随时导出 Excel 与 PDF' }
+    };
+    for (var kos in LP_DICT_ONBOARD_SEC) { window.LP_DICT[kos] = LP_DICT_ONBOARD_SEC[kos]; }
 window.switchLandingLang = function (lang) {
       var code = (window.LP_DICT && window.LP_DICT['Features'] && window.LP_DICT['Features'][lang]) ? lang : 'en';
       try { localStorage.setItem('pb_lang', code); } catch (e) {}
