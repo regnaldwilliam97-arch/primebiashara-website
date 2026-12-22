@@ -73,7 +73,7 @@
     ]
   }
   </script>
-    <link rel="stylesheet" href="styles.css?v=15">
+    <link rel="stylesheet" href="styles.css?v=16">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -884,12 +884,12 @@
       document.getElementById('pbLbImg').src = src;
       document.getElementById('pbLbCap').textContent = cap;
       document.getElementById('pbLightbox').classList.add('open');
-      document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
     }
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeShot(); });
     function closeShot() {
       document.getElementById('pbLightbox').classList.remove('open');
-      document.documentElement.style.overflow = ''; document.body.style.overflow = '';
+      document.body.style.overflow = '';
     }
   </script>
 <!-- PB_PRO_ENHANCE_START -->
