@@ -727,3 +727,35 @@ section:first-of-type .hero-left > div:last-child span {
 
 /* PB_IMG_PROTECT */
 img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* PB_MOBILE_SLIM_FLOAT */
+@media (max-width: 768px) {
+  header {
+    position: sticky !important;
+    top: 0 !important;
+    padding: 6px 0 !important;
+  }
+  header .brand-sub, header small {
+    display: none !important;
+  }
+  header .nav-cta a:first-of-type {
+    display: none !important;
+  }
+  header .nav-cta .btn {
+    padding: 6px 10px !important;
+    font-size: 11.5px !important;
+  }
+  header select, #lpLangSelect {
+    padding: 5px 8px !important;
+    font-size: 11.5px !important;
+  }
+  header .nav-links {
+    gap: 12px !important;
+    padding-top: 4px !important;
+    margin-top: 4px !important;
+    border-top: 1px solid #f1f5f9;
+    font-size: 12px !important;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
