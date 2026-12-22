@@ -44,6 +44,7 @@
     footer a { color: #fde68a; text-decoration: none; font-weight: 600; }
     footer a:hover { text-decoration: underline; }
   </style>
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <header>
@@ -99,7 +100,7 @@
     <div class="cta-strip">
       <div>
         <strong style="font-size:16px; color:#fbbf24; display:block;" data-tr="ctaH">Test Every Integration Free for 30 Days</strong>
-        <span style="font-size:13.5px; color:#cbd5e1;" data-tr="ctaP">Launch your Enterprise workspace instantly in the browserâ€”no credit card required.</span>
+        <span style="font-size:13.5px; color:#cbd5e1;" data-tr="ctaP">Launch your Enterprise workspace instantly in the browser&mdash;no credit card required.</span>
       </div>
       <a id="pbErpTrialBtn" href="index.html#downloads" target="_blank" rel="noopener" class="btn-gold" data-tr="ctaB">Start 30-Day Free Trial &rarr;</a>
     </div>
@@ -152,25 +153,44 @@
         zh: '<li>ç½‘åº—å›žè°ƒåœ°å€ï¼š<code>POST /api/webhooks/ecommerce/:bizCode</code></li><li>æ”¯æŒ WooCommerce è®¢å•åˆ›å»ºä¸Ž Shopify è®¢å•å›žè°ƒ</li>'
       },
       ctaH: { en: 'Test Every Integration Free for 30 Days', sw: 'Jaribu Miunganisho Yote Bure kwa Siku 30', fr: 'Testez Toutes les IntÃ©grations Gratuitement pendant 30 Jours', es: 'Pruebe Todas las Integraciones Gratis por 30 DÃ­as', ar: 'Ø¬Ø±Ù‘Ø¨ Ø¬Ù…ÙŠØ¹ Ø¹Ù…Ù„ÙŠØ§Øª Ø§Ù„Ø±Ø¨Ø· Ù…Ø¬Ø§Ù†Ù‹Ø§ Ù„Ù…Ø¯Ø© 30 ÙŠÙˆÙ…Ù‹Ø§', zh: 'å…è´¹è¯•ç”¨å…¨éƒ¨æŽ¥å£åŠŸèƒ½ 30 å¤©' },
-      ctaP: { en: 'Launch your Enterprise workspace instantly in the browserâ€”no credit card required.', sw: 'Fungua mfumo wako wa Enterprise papo hapo kwenye kivinjariâ€”bila kadi ya benki.', fr: 'Lancez votre espace Enterprise immÃ©diatement dans le navigateurâ€”sans carte bancaire.', es: 'Inicie su espacio Enterprise al instante en el navegadorâ€”sin tarjeta de crÃ©dito.', ar: 'Ø§ÙØªØ­ Ù…Ø³Ø§Ø­Ø© Ø¹Ù…Ù„ Enterprise ÙÙˆØ±Ù‹Ø§ ÙÙŠ Ø§Ù„Ù…ØªØµÙØ­â€”Ø¨Ø¯ÙˆÙ† Ø¨Ø·Ø§Ù‚Ø© Ø§Ø¦ØªÙ…Ø§Ù†.', zh: 'åœ¨æµè§ˆå™¨ä¸­å³åˆ»å¼€å¯ä¼ä¸šç‰ˆå·¥ä½œåŒºâ€”â€”æ— éœ€ä¿¡ç”¨å¡ã€‚' },
-      ctaB: { en: 'Start 30-Day Free Trial â†’', sw: 'Anza Majaribio ya Bure Siku 30 â†’', fr: 'DÃ©marrer lâ€™Essai Gratuit 30 Jours â†’', es: 'Iniciar Prueba Gratis 30 DÃ­as â†’', ar: 'Ø§Ø¨Ø¯Ø£ ØªØ¬Ø±Ø¨Ø© 30 ÙŠÙˆÙ…Ù‹Ø§ Ù…Ø¬Ø§Ù†Ù‹Ø§ â†', zh: 'å¼€å¯ 30 å¤©å…è´¹è¯•ç”¨ â†’' }
-    };
-    function setDocLang(l) {
-      try { localStorage.setItem('pb_lang', l); } catch (e) {}
-      document.documentElement.lang = l;
-      document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
-      document.querySelectorAll('[data-tr]').forEach(function (el) {
-        var k = el.getAttribute('data-tr');
-        if (D[k] && D[k][l]) el.innerHTML = D[k][l];
+      ctaP: { en: 'Launch your Enterprise workspace instantly in the browser&mdash;no credit card required.', sw: 'Fungua mfumo wako wa Enterprise papo hapo kwenye kivinjariâ€”bila kadi ya benki.', fr: 'Lancez votre espace Enterprise immÃ©diatement dans le navigateurâ€”sans carte bancaire.', es: 'Inicie su espacio Enterprise al instante en el navegadorâ€”sin tarjeta de crÃ©dito.', ar: 'Ø§ÙØªØ­ Ù…Ø³Ø§Ø­Ø© Ø¹Ù…Ù„ Enterprise ÙÙˆØ±Ù‹Ø§ ÙÙŠ Ø§Ù„Ù…ØªØµÙØ­â€”Ø¨Ø¯ÙˆÙ† Ø¨Ø·Ø§Ù‚Ø© Ø§Ø¦ØªÙ…Ø§Ù†.', zh: 'åœ¨æµè§ˆå™¨ä¸­å³åˆ»å¼€å¯ä¼ä¸šç‰ˆå·¥ä½œåŒºâ€”â€”æ— éœ€ä¿¡ç”¨å¡ã€‚' },
+      ctaB: { en: 'Start 30-Day Free Trial &rarr;</script>
+<!-- PB_INT_PRO_START -->
+<style>
+  main, section { letter-spacing: -0.008em; }
+  .card, .int-card, .feature-card, article {
+    border-radius: 14px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .card:hover, .int-card:hover, .feature-card:hover, article:hover {
+    transform: translateY(-4px);
+    border-color: #047857;
+    box-shadow: 0 18px 34px -10px rgba(2, 44, 34, 0.12);
+  }
+  /* PB_INT_BTN_FIX */
+  a[href*="trial"], .cta-btn, .btn-gold { color: #022c22 !important; font-weight: 800 !important; }
+</style>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  document.addEventListener('DOMContentLoaded', function () {
+    var targets = document.querySelectorAll('section:not(:first-of-type) h2, .card, .int-card, .feature-card, article');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('pb-in');
+          io.unobserve(entry.target);
+        }
       });
-    }
-    (function initDocLang() {
-      var saved = 'en';
-      try { saved = localStorage.getItem('pb_lang') || 'en'; } catch (e) {}
-      var sel = document.getElementById('docLang');
-      if (sel && D.title[saved]) { sel.value = saved; setDocLang(saved); }
-    })();
-  </script>
-</body>
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    targets.forEach(function (el) {
+      el.classList.add('pb-reveal');
+      io.observe(el);
+    });
+  });
+})();
+</script>
+<!-- PB_INT_PRO_END -->
+<style>/* PB_GOLD_BTN_CONTRAST */ main a[style*="f59e0b"], main a[style*="fbbf24"], .cta a, section:last-of-type a { color: #022c22 !important; font-weight: 800 !important; }</style></body>
 </html>
 

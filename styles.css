@@ -722,3 +722,5 @@ section:first-of-type .hero-left > div:last-child span {
   box-shadow: none !important;
   display: block !important;
 }
+/* PB_MOBILE_LB_LOCK */
+#pbLightbox { overscroll-behavior: contain; touch-action: none; }
