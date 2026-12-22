@@ -73,7 +73,7 @@
     ]
   }
   </script>
-    <link rel="stylesheet" href="styles.css?v=19">
+    <link rel="stylesheet" href="styles.css?v=20">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
@@ -1083,7 +1083,7 @@
 })();
 </script>
 <!-- PB_REVEAL_END -->
-<script>/* PB_IMG_GUARD */ document.addEventListener("contextmenu", function(e){ if(e.target.tagName==="IMG" || e.target.closest("#pbLightbox")) e.preventDefault(); }); document.addEventListener("dragstart", function(e){ if(e.target.tagName==="IMG") e.preventDefault(); });</script><script>/* PB_LB_TAP_ZOOM */ document.addEventListener("click", function(e){ var lb = document.getElementById("pbLightbox"); if (!lb || !lb.classList.contains("open")) return; if (e.target.tagName === "IMG" && e.target.closest("#pbLightbox")) { e.preventDefault(); e.stopPropagation(); e.target.classList.toggle("pb-zoomed"); } else if (e.target === lb || e.target.closest("button")) { var img = lb.querySelector("img"); if (img) img.classList.remove("pb-zoomed"); } }, true);</script></body>
+<script>/* PB_IMG_GUARD */ document.addEventListener("contextmenu", function(e){ if(e.target.tagName==="IMG" || e.target.closest("#pbLightbox")) e.preventDefault(); }); document.addEventListener("dragstart", function(e){ if(e.target.tagName==="IMG") e.preventDefault(); });</script><script>/* PB_LB_BACK_SWIPE */ (function(){ var lb = document.getElementById("pbLightbox"); if (!lb) return; var mo = new MutationObserver(function(){ if (lb.classList.contains("open")) { if (!history.state || !history.state.pbLb) { history.pushState({ pbLb: true }, ""); } } else { if (history.state && history.state.pbLb) { history.back(); } } }); mo.observe(lb, { attributes: true, attributeFilter: ["class"] }); window.addEventListener("popstate", function(){ if (lb.classList.contains("open") && typeof closeShot === "function") { closeShot(); } }); })();</script></body>
 </html>
 
 
