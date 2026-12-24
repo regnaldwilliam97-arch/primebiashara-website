@@ -73,7 +73,7 @@
     ]
   }
   </script>
-    <link rel="stylesheet" href="styles.css?v=21">
+    <link rel="stylesheet" href="styles.css?v=20261224">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
@@ -1064,7 +1064,7 @@
 (function () {
   if (!('IntersectionObserver' in window)) return;
   document.addEventListener('DOMContentLoaded', function () {
-    var targets = document.querySelectorAll('section:not(:first-of-type) .sec-head, .shot-card, .pb-step-card, .pb-sec-strip');
+    var targets = document.querySelectorAll('section:not(:first-of-type) .sec-head, .shot-card, .pb-step-card, .pb-sec-strip, .price-card, .card, .dl-card');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
