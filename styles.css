@@ -779,7 +779,7 @@ img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -we
   transform: translateY(18px);
   transition: opacity 0.5s ease-out, transform 0.5s ease-out;
 }
-.pb-reveal.pb-visible {
+.pb-reveal.pb-in, .pb-reveal.pb-visible {
   opacity: 1;
   transform: translateY(0);
 }
