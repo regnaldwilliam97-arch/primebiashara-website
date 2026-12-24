@@ -763,3 +763,26 @@ img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -we
 /* PB_LB_SCROLL_ZOOM */
 #pbLightbox.open { display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important; touch-action: none !important; padding: 48px 12px 24px !important; }
 #pbLightbox img { display: block !important; margin: auto !important; max-width: 100% !important; max-height: 82vh !important; width: auto !important; height: auto !important; cursor: pointer !important; touch-action: none !important; transform-origin: center center !important; will-change: transform; }
+
+/* === LIGHTWEIGHT SAAS ANIMATIONS === */
+.shot-card, .price-card, .btn {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.shot-card:hover, .price-card:hover {
+  transform: translateY(-4px);
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.pb-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+.pb-reveal.pb-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-reveal { opacity: 1; transform: none; transition: none; }
+}
